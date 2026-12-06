@@ -92,11 +92,13 @@ document.querySelectorAll("a.btn-wechat[data-copy]").forEach(function (a) {
   // 01: tilt cards toward the cursor (mouse only)
   var finePointer = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (finePointer && !reduce) {
-    document.querySelectorAll(".tcard").forEach(function (c) {
+    // Big stacked cards tilt less than the small grid cards.
+    document.querySelectorAll(".tcard, .scard-in").forEach(function (c) {
+      var big = c.classList.contains("scard-in"), ry = big ? 6 : 12, rx = big ? 5 : 10, lift = big ? 0 : -6;
       c.addEventListener("pointermove", function (e) {
         var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         c.classList.add("tilting");
-        c.style.transform = "perspective(900px) rotateY(" + ((x - .5) * 12).toFixed(2) + "deg) rotateX(" + ((.5 - y) * 10).toFixed(2) + "deg) translateY(-6px)";
+        c.style.transform = "perspective(" + (big ? 1600 : 900) + "px) rotateY(" + ((x - .5) * ry).toFixed(2) + "deg) rotateX(" + ((.5 - y) * rx).toFixed(2) + "deg) translateY(" + lift + "px)";
         c.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
         c.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
       });
