@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>动效方案 · Amy's Beauty Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F4EE;--ivory-2:#EFE8DD;--champagne:#D8C7B2;--gold:#B39A70;--gold-ink:#7A6443;--coffee:#33302C;--coffee-2:#5B554E;--line:#E2D8CA;--white:#FFFDF9;--ease:cubic-bezier(.22,.61,.36,1);
+--serif:"Cormorant Garamond","Songti SC","Noto Serif SC",serif;--sans:"Jost",-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--coffee);font:400 16px/1.7 var(--sans);letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header.top{padding:56px 0 24px;text-align:center}
+header.top h1{font:600 2.4rem/1.2 var(--serif);margin:0 0 8px;letter-spacing:.06em}
+header.top p{color:var(--coffee-2);margin:0 auto;max-width:40em}
+.demo{padding:56px 0;border-top:1px solid var(--line)}
+.demo-head{display:flex;gap:18px;align-items:baseline;margin-bottom:8px;flex-wrap:wrap}
+.num{font:500 2.6rem/1 var(--serif);color:var(--gold);font-variant-numeric:lining-nums;min-width:1.4em}
+.demo h2{font:600 1.5rem/1.3 var(--serif);margin:0;letter-spacing:.06em}
+.tag{font-size:.72rem;letter-spacing:.12em;padding:3px 10px;border-radius:99px;border:1px solid var(--champagne);color:var(--gold-ink)}
+.desc{color:var(--coffee-2);margin:0 0 28px;max-width:46em}
+.replay{font:inherit;font-size:.82rem;padding:6px 14px;border-radius:99px;border:1px solid var(--champagne);background:var(--white);cursor:pointer;color:var(--coffee);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card .media{aspect-ratio:4/3;overflow:hidden;position:relative}
+.card .media img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:16px 18px 20px}
+.card .body small{display:block;font-size:.7rem;letter-spacing:.16em;color:var(--gold-ink);margin-bottom:4px}
+.card .body h3{font:600 1.08rem/1.3 var(--serif);margin:0;letter-spacing:.05em}
+.btn{display:inline-flex;align-items:center;gap:.5em;background:var(--coffee);color:var(--ivory);text-decoration:none;padding:.95em 1.9em;border-radius:999px;border:1px solid var(--coffee);font-size:.95rem;letter-spacing:.12em;cursor:pointer;position:relative;overflow:hidden}
+.btn-ghost{background:transparent;color:var(--coffee);border-color:var(--champagne)}
+footer.end{padding:48px 0 80px;text-align:center;color:var(--coffee-2);border-top:1px solid var(--line)}
+
+/* 1 tilt */
+.d1 .grid{perspective:900px}
+.d1 .card{transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s;will-change:transform}
+.d1 .card:hover{box-shadow:0 30px 60px -20px rgba(51,48,44,.35)}
+.d1 .card .glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),transparent 50%);mix-blend-mode:soft-light;z-index:2}
+.d1 .card:hover .glare{opacity:1}
+.d1 .card .body{transform:translateZ(30px)}
+
+/* 2 gold border trace */
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.d2 .card{border:0;padding:1.5px;background:var(--line);transition:transform .5s var(--ease)}
+.d2 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from var(--a),transparent 0 60%,var(--champagne) 75%,var(--gold) 85%,#F3E3C3 90%,transparent 100%);opacity:0;transition:opacity .4s}
+.d2 .card:hover::before{opacity:1;animation:trace 2.4s linear infinite}
+.d2 .card:hover{transform:translateY(-4px)}
+.d2 .inner{position:relative;background:var(--white);border-radius:12.5px;overflow:hidden}
+@keyframes trace{to{--a:360deg}}
+
+/* 3 frosted overlay */
+.d3 .card .media{aspect-ratio:3/4}
+.d3 .card .media img{transition:transform 1.2s var(--ease)}
+.d3 .card:hover .media img{transform:scale(1.08)}
+.d3 .glass{position:absolute;left:12px;right:12px;bottom:12px;padding:14px 16px;border-radius:12px;background:rgba(255,253,249,.55);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.6)}
+.d3 .glass h3{font:600 1.05rem/1.3 var(--serif);margin:0;letter-spacing:.05em}
+.d3 .glass p{margin:0;font-size:.85rem;color:var(--coffee-2);max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .5s,margin .6s var(--ease)}
+.d3 .card:hover .glass p{max-height:6em;opacity:1;margin-top:6px}
+.d3 .glass .more{display:inline-block;font-size:.78rem;letter-spacing:.14em;color:var(--gold-ink);margin-top:0;max-height:0;overflow:hidden;opacity:0;transition:.5s var(--ease)}
+.d3 .card:hover .glass .more{max-height:2em;opacity:1;margin-top:8px}
+
+/* 4 focus dim */
+.d4 .card{transition:transform .6s var(--ease),filter .6s,opacity .6s}
+.d4 .card img{transition:transform 1.2s var(--ease)}
+.d4 .grid:hover .card{filter:grayscale(.75) brightness(1.02);opacity:.55}
+.d4 .grid:hover .card:hover{filter:none;opacity:1;transform:scale(1.03)}
+.d4 .grid .card:hover img{transform:scale(1.06)}
+
+/* 5 spotlight reveal */
+.d5 .media .top{position:absolute;inset:0;clip-path:circle(var(--r,0px) at var(--mx,50%) var(--my,50%));transition:clip-path .7s var(--ease)}
+.d5 .media .base{filter:grayscale(1) sepia(.35) brightness(1.08) contrast(.9)}
+.d5 .card:hover .top{--r:90px}
+.d5 .card.full .top{--r:160%}
+
+/* 6 curtain reveal */
+.d6 .card .media img{clip-path:inset(0 0 100% 0);transform:scale(1.15);transition:clip-path 1.3s var(--ease),transform 1.6s var(--ease)}
+.d6 .card .media::before{content:"";position:absolute;inset:0;background:var(--champagne);transform-origin:bottom;transform:scaleY(0);z-index:1}
+.d6.go .card .media img{clip-path:inset(0 0 0 0);transform:none}
+.d6.go .card .media::before{animation:curtain 1.2s var(--ease)}
+@keyframes curtain{0%{transform:scaleY(0);transform-origin:bottom}45%{transform:scaleY(1);transform-origin:bottom}55%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:top}}
+.d6 .card:nth-child(2) *{transition-delay:.12s!important;animation-delay:.12s!important}
+.d6 .card:nth-child(3) *{transition-delay:.24s!important;animation-delay:.24s!important}
+.d6 .card:nth-child(4) *{transition-delay:.36s!important;animation-delay:.36s!important}
+
+/* 7 split text */
+.split{font:600 clamp(2rem,5vw,3.4rem)/1.25 var(--serif);letter-spacing:.06em;margin:0}
+.split .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.split .ch{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 1s var(--ease),opacity 1s var(--ease)}
+.split.go .ch{transform:none;opacity:1}
+.split .ln:last-child{color:var(--gold-ink)}
+.d7 .en{font-family:var(--serif);font-weight:500;letter-spacing:0;margin-top:18px}
+.d7 .en .ln:last-child{font-style:italic}
+
+/* 8 shimmer gold text */
+.shimmer{font:600 clamp(2rem,5vw,3.4rem)/1.25 var(--serif);letter-spacing:.06em;margin:0;
+background:linear-gradient(100deg,var(--gold-ink) 0%,var(--gold-ink) 38%,#E9D5AE 48%,#FFF6E2 50%,#E9D5AE 52%,var(--gold-ink) 62%,var(--gold-ink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5.5s var(--ease) infinite}
+@keyframes sheen{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+
+/* 9 aurora */
+.aurora{position:relative;overflow:hidden;border-radius:18px;height:360px;background:var(--ivory);border:1px solid var(--line);display:grid;place-items:center;text-align:center;isolation:isolate}
+.aurora .b{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(70px);opacity:.75;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+.aurora .b1{background:#EBD9B9;left:-80px;top:-120px}
+.aurora .b2{background:#F6EEE2;right:-60px;top:-40px;animation-duration:22s;animation-delay:-6s}
+.aurora .b3{background:#D9C3A0;left:30%;bottom:-220px;animation-duration:26s;animation-delay:-12s;opacity:.55}
+.aurora .b4{background:#CFE3D6;right:18%;bottom:-180px;width:300px;height:300px;opacity:.4;animation-duration:20s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,40px) scale(1.15)}100%{transform:translate(-60px,70px) scale(.92)}}
+.aurora h3{font:600 2.2rem/1.2 var(--serif);margin:0 0 6px;letter-spacing:.08em}
+.aurora p{color:var(--coffee-2);margin:0}
+
+/* 10 particles */
+.dust{position:relative;height:360px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(900px 400px at 70% 30%,var(--white),var(--ivory) 70%);display:grid;place-items:center;text-align:center}
+.dust canvas{position:absolute;inset:0;width:100%;height:100%}
+.dust .txt{position:relative;pointer-events:none}
+.dust h3{font:600 2.2rem/1.2 var(--serif);margin:0 0 6px;letter-spacing:.08em}
+.dust p{color:var(--coffee-2);margin:0}
+
+/* 11 magnetic + ripple */
+.d11 .row{display:flex;gap:28px;flex-wrap:wrap;padding:30px 0}
+.mag{transition:transform .5s var(--ease),background .3s}
+.mag span{display:inline-block;transition:transform .5s var(--ease);pointer-events:none}
+.ripple{position:absolute;border-radius:50%;background:rgba(232,214,180,.55);transform:scale(0);animation:rip .8s var(--ease) forwards;pointer-events:none}
+.btn-ghost .ripple{background:rgba(179,154,112,.3)}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+
+/* 12 custom cursor */
+.d12 .zone{border-radius:18px;border:1px dashed var(--champagne);padding:22px;cursor:none}
+.d12 .zone *{cursor:none}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:99;border-radius:50%;opacity:0;transition:opacity .3s}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--gold-ink)}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid var(--gold);display:grid;place-items:center;font-size:.62rem;letter-spacing:.14em;color:var(--coffee);transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .4s,opacity .3s}
+.cur-ring.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:rgba(255,253,249,.75);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.cur-ring span{opacity:0;transition:opacity .3s}
+.cur-ring.big span{opacity:1}
+.on .cur-dot,.on .cur-ring{opacity:1}
+
+/* 13 count + line draw */
+.d13 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.d13 .stat b{display:block;font:500 4rem/1 var(--serif);color:var(--gold-ink);font-variant-numeric:lining-nums}
+.d13 .stat span{color:var(--coffee-2);font-size:.9rem}
+.d13 .title{text-align:center;margin-bottom:34px}
+.d13 .title h3{font:600 2rem/1.2 var(--serif);margin:0;letter-spacing:.08em}
+.d13 svg{display:block;margin:10px auto 0;width:220px;height:22px;overflow:visible}
+.d13 svg path{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 2s var(--ease)}
+.d13.go svg path{stroke-dashoffset:0}
+.d13 svg circle{fill:var(--gold);opacity:0;transition:opacity .5s 1.6s}
+.d13.go svg circle{opacity:1}
+
+/* 14 marquee */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white);padding:22px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font:italic 500 2rem/1 var(--serif);padding:0 28px;white-space:nowrap;color:var(--coffee)}
+.marquee span:nth-child(even){color:var(--gold);font-style:normal;font-size:1.2rem;align-self:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* 15 sticky stack */
+.stack{position:relative}
+.stack .s{position:sticky;top:90px;height:380px;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;background:var(--white);border:1px solid var(--line);box-shadow:0 -20px 40px -30px rgba(51,48,44,.35);margin-bottom:40px;transform-origin:top center}
+.stack .s img{width:100%;height:100%;object-fit:cover}
+.stack .s .t{padding:36px;display:flex;flex-direction:column;justify-content:center}
+.stack .s .t small{letter-spacing:.2em;color:var(--gold-ink);font-size:.74rem}
+.stack .s .t h3{font:600 1.8rem/1.25 var(--serif);margin:8px 0 10px;letter-spacing:.05em}
+.stack .s .t p{color:var(--coffee-2);margin:0}
+.stack .s:nth-child(2){top:110px}.stack .s:nth-child(3){top:130px}.stack .s:nth-child(4){top:150px}
+@media (max-width:700px){.stack .s{grid-template-columns:1fr;height:auto}.stack .s img{aspect-ratio:16/9}.stack .s .t{padding:20px}}
+
+/* 16 page transition */
+.d16 .pt{position:relative;height:260px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--white)}
+.d16 .pg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.d16 .pg h3{font:600 2rem/1.2 var(--serif);margin:0 0 6px;letter-spacing:.08em}
+.d16 .pg p{margin:0;color:var(--coffee-2)}
+.d16 .veil{position:absolute;inset:0;background:var(--ivory-2);transform:translateY(100%);z-index:3;display:grid;place-items:center}
+.d16 .veil img{width:70px;opacity:0;transition:opacity .3s}
+.d16 .veil.run{animation:veil 1.4s var(--ease) forwards}
+.d16 .veil.run img{opacity:1;transition-delay:.35s}
+@keyframes veil{0%{transform:translateY(100%)}40%,60%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+
+@media (hover:none){.hover-only::after{content:"（此效果需要鼠标，手机上不会出现）";font-size:.8rem;color:var(--gold-ink);margin-left:6px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1>动效方案</h1>
+  <p>每个效果都可以直接试。选好编号告诉我，可以多选。标“悬停”的要用鼠标看。</p>
+</header>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section class="demo d1">
+  <div class="demo-head"><span class="num">01</span><h2>3D 倾斜卡片 + 反光</h2><span class="tag hover-only">悬停</span></div>
+  <p class="desc">卡片跟着鼠标往不同方向倾斜，表面有一块柔光随鼠标移动，像在转动一张光面卡片。用在项目卡片上。</p>
+  <div class="grid" data-cards="thermage,hydrafacial,ipl,teo"></div>
+</section>
+
+<!-- 2 -->
+<section class="demo d2">
+  <div class="demo-head"><span class="num">02</span><h2>流金描边</h2><span class="tag hover-only">悬停</span></div>
+  <p class="desc">悬停时一道金色光沿着卡片边框绕圈流动，很精致，不挡图片。</p>
+  <div class="grid" data-cards="gold-rf,tripollar,skinceuticals,caviar" data-inner></div>
+</section>
+
+<!-- 3 -->
+<section class="demo d3">
+  <div class="demo-head"><span class="num">03</span><h2>毛玻璃信息浮层</h2><span class="tag hover-only">悬停</span></div>
+  <p class="desc">竖版大图，名称放在一块毛玻璃上；悬停时图片放大，毛玻璃展开显示简介。更像高端杂志排版。</p>
+  <div class="grid" data-cards="deep-cleanse,hydrating-facial,lymphatic,moxibustion" data-layout="glass"></div>
+</section>
+
+<!-- 4 -->
+<section class="demo d4">
+  <div class="demo-head"><span class="num">04</span><h2>聚焦：其他卡片褪色</h2><span class="tag hover-only">悬停</span></div>
+  <p class="desc">鼠标停在一张卡片上，其余卡片变淡变灰，视线自然集中到这一张。</p>
+  <div class="grid" data-cards="herbal-mud,back-care,scalp,hand"></div>
+</section>
+
+<!-- 5 -->
+<section class="demo d5">
+  <div class="demo-head"><span class="num">05</span><h2>光圈显色</h2><span class="tag hover-only">悬停</span></div>
+  <p class="desc">图片平时是淡淡的香槟单色，鼠标像一束聚光灯，照到哪里哪里显出原色。点击卡片整张展开。</p>
+  <div class="grid" data-cards="thermage,hydrafacial,ipl,teo" data-layout="spot"></div>
+</section>
+
+<!-- 6 -->
+<section class="demo d6">
+  <div class="demo-head"><span class="num">06</span><h2>帘幕揭幕</h2><span class="tag">滚动</span><button class="replay" data-replay=".d6">重播</button></div>
+  <p class="desc">滚动到时，一层香槟色帘幕先升起再落下，把图片“揭”出来，卡片依次出现。比现在的淡入更有仪式感。</p>
+  <div class="grid" data-cards="gold-rf,tripollar,skinceuticals,caviar"></div>
+</section>
+
+<!-- 7 -->
+<section class="demo d7">
+  <div class="demo-head"><span class="num">07</span><h2>标题逐字浮现</h2><span class="tag">进场</span><button class="replay" data-replay=".d7 .split">重播</button></div>
+  <p class="desc">首页大标题一个字一个字从下方升起，用在首屏。</p>
+  <h3 class="split" data-lines="以科技焕美，|让美丽历久弥新"></h3>
+  <h3 class="split en" data-lines="Timeless Beauty.|Advanced Technology."></h3>
+</section>
+
+<!-- 8 -->
+<section class="demo d8">
+  <div class="demo-head"><span class="num">08</span><h2>流光金字</h2><span class="tag">持续</span></div>
+  <p class="desc">金色标题上隔几秒掠过一道光泽，像金箔反光。只用在一两处重点文字上。</p>
+  <h3 class="shimmer">让美丽历久弥新</h3>
+</section>
+
+<!-- 9 -->
+<section class="demo d9">
+  <div class="demo-head"><span class="num">09</span><h2>流动光晕背景</h2><span class="tag">持续</span></div>
+  <p class="desc">首屏背景是几团极淡的香槟、奶白、浅薄荷色光晕，缓慢漂移融合。很安静，但画面是“活”的。</p>
+  <div class="aurora"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><div><h3>Amy's Beauty Spa</h3><p>十一年以上专业美容经验</p></div></div>
+</section>
+
+<!-- 10 -->
+<section class="demo d10">
+  <div class="demo-head"><span class="num">10</span><h2>金粉微粒</h2><span class="tag">持续 · 鼠标互动</span></div>
+  <p class="desc">首屏飘着细小的金色微粒，缓慢上升闪烁；鼠标经过时微粒轻轻散开。</p>
+  <div class="dust"><canvas></canvas><div class="txt"><h3>Amy's Beauty Spa</h3><p>以科技焕美，让美丽历久弥新</p></div></div>
+</section>
+
+<!-- 11 -->
+<section class="demo d11">
+  <div class="demo-head"><span class="num">11</span><h2>磁吸按钮 + 水波纹</h2><span class="tag">悬停 · 点击</span></div>
+  <p class="desc">鼠标靠近按钮时，按钮被轻轻“吸”过去；点击时从点击处荡开一圈金色水波（手机点击也有）。</p>
+  <div class="row"><a class="btn mag rip"><span>预约专业咨询</span></a><a class="btn btn-ghost mag rip"><span>浏览服务项目</span></a></div>
+</section>
+
+<!-- 12 -->
+<section class="demo d12">
+  <div class="demo-head"><span class="num">12</span><h2>定制光标</h2><span class="tag hover-only">鼠标</span></div>
+  <p class="desc">鼠标变成金色小点加一个细圆环，圆环会慢半拍跟随；移到卡片上时圆环放大显示“查看”。（演示只在下面虚线框内生效）</p>
+  <div class="zone"><div class="grid" data-cards="lymphatic,moxibustion,herbal-mud,back-care"></div></div>
+</section>
+
+<!-- 13 -->
+<section class="demo d13">
+  <div class="demo-head"><span class="num">13</span><h2>数字滚动 + 金线描绘</h2><span class="tag">滚动</span><button class="replay" data-replay=".d13">重播</button></div>
+  <p class="desc">“我们的理念”这类区块：标题下一条金线自己画出来，数字从 0 滚到目标值。</p>
+  <div class="title"><h3>为什么选择我们</h3><svg viewBox="0 0 220 22"><path d="M2 11 H96 M124 11 H218"/><path d="M110 3 L118 11 L110 19 L102 11 Z"/><circle cx="110" cy="11" r="2"/></svg></div>
+  <div class="stats"><div class="stat"><b data-to="11" data-suf="+">0</b><span>年专业经验</span></div><div class="stat"><b data-to="16">0</b><span>项专业护理</span></div><div class="stat"><b data-to="4">0</b><span>种语言服务</span></div></div>
+</section>
+
+<!-- 14 -->
+<section class="demo d14">
+  <div class="demo-head"><span class="num">14</span><h2>项目名称丝带</h2><span class="tag">持续</span></div>
+  <p class="desc">区块之间一条缓慢横向滚动的丝带，写着项目名，鼠标放上去会暂停。</p>
+</section>
+</main>
+<div class="marquee"><div class="track" id="mq"></div></div>
+
+<main class="wrap">
+<!-- 15 -->
+<section class="demo d15">
+  <div class="demo-head"><span class="num">15</span><h2>层叠卡片滚动</h2><span class="tag">滚动</span></div>
+  <p class="desc">明星项目改成大卡片，往下滚时一张叠到上一张上面，上一张轻微缩小变暗。往下滚动试试。</p>
+  <div class="stack" id="stack"></div>
+</section>
+
+<!-- 16 -->
+<section class="demo d16">
+  <div class="demo-head"><span class="num">16</span><h2>页面切换过渡</h2><span class="tag">点击</span><button class="replay" id="pt-btn">模拟切换页面</button></div>
+  <p class="desc">点导航换页时，一层象牙色幕布带着 logo 滑过，而不是白屏一闪。</p>
+  <div class="pt"><div class="pg" id="pg"><div><h3>首页</h3><p>点右上角按钮模拟切换</p></div></div><div class="veil" id="veil"><img src="../img/logo.png" alt=""></div></div>
+</section>
+</main>
+
+<footer class="end wrap">选好编号告诉我即可，比如“1、6、9、11”。</footer>
+
+<div class="cur-dot"></div><div class="cur-ring"><span>查看</span></div>
+
+<script>
+var T = {
+  "thermage":["紧肤抗衰","第五代热玛吉","先进射频紧肤技术，改善肌肤松弛，提升面部轮廓。"],
+  "hydrafacial":["深层清洁","海菲秀 HydraFacial","一次完成清洁、去角质、清黑头与补水。"],
+  "ipl":["肤色管理","光子嫩肤","改善肤色不均、色斑及泛红。"],
+  "teo":["仪器水光","泰奥科技水光","先进水光仪器，改善干燥与暗沉。"],
+  "gold-rf":["紧致毛孔","黄金微针","微针结合射频，改善毛孔与松弛。"],
+  "tripollar":["提拉塑形","TriPollar 射频提升","温和舒适的射频提拉。"],
+  "skinceuticals":["补水抗氧化","修丽可护理","专业产品深层补水抗氧化。"],
+  "caviar":["紧致滋养","玛丽嘉兰鱼子护理","鱼子精华深层滋养，淡化细纹。"],
+  "deep-cleanse":["清洁舒缓","深层清洁针清","专业针清配合舒缓面膜。"],
+  "hydrating-facial":["清洁补水","面部清洁补水","适合初次体验或日常保养。"],
+  "lymphatic":["放松舒缓","身体淋巴按摩","轻柔有节奏的淋巴手法。"],
+  "moxibustion":["传统养生","背部艾灸刮疗","艾灸温养结合刮疗。"],
+  "herbal-mud":["温养舒缓","中药泥灸","中药泥温敷，深层放松。"],
+  "back-care":["背部焕肤","背部焕肤护理","面部科技延伸至背部。"],
+  "scalp":["头皮护理","头皮水飞梭","头皮深层清洁与舒适洗发。"],
+  "hand":["滋润养护","手部护理","令双手柔嫩细致。"]
+};
+var img = function (id) { return "../img/treatments/" + id + ".jpg"; };
+
+document.querySelectorAll("[data-cards]").forEach(function (g) {
+  var layout = g.dataset.layout, inner = g.hasAttribute("data-inner");
+  g.innerHTML = g.dataset.cards.split(",").map(function (id) {
+    var t = T[id];
+    if (layout === "glass") return '<article class="card"><div class="media"><img src="' + img(id) + '" alt=""><div class="glass"><h3>' + t[1] + '</h3><p>' + t[2] + '</p><span class="more">了解更多 →</span></div></div></article>';
+    var media = layout === "spot"
+      ? '<div class="media"><img class="base" src="' + img(id) + '" alt=""><img class="top" src="' + img(id) + '" alt=""></div>'
+      : '<div class="media"><img src="' + img(id) + '" alt=""></div>';
+    var body = media + '<div class="body"><small>' + t[0] + '</small><h3>' + t[1] + '</h3></div>';
+    return '<article class="card">' + (inner ? '<div class="inner">' + body + '</div>' : body + (g.closest(".d1") ? '<i class="glare"></i>' : "")) + '</article>';
+  }).join("");
+});
+
+// 1 tilt
+document.querySelectorAll(".d1 .card").forEach(function (c) {
+  c.addEventListener("pointermove", function (e) {
+    var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.transform = "rotateY(" + (x - .5) * 14 + "deg) rotateX(" + (.5 - y) * 12 + "deg) translateY(-6px)";
+    c.style.setProperty("--gx", x * 100 + "%"); c.style.setProperty("--gy", y * 100 + "%");
+  });
+  c.addEventListener("pointerleave", function () { c.style.transform = ""; });
+});
+
+// 5 spotlight
+document.querySelectorAll(".d5 .card").forEach(function (c) {
+  var m = c.querySelector(".media");
+  c.addEventListener("pointermove", function (e) {
+    var r = m.getBoundingClientRect();
+    m.style.setProperty("--mx", e.clientX - r.left + "px"); m.style.setProperty("--my", e.clientY - r.top + "px");
+  });
+  c.addEventListener("click", function () { c.classList.toggle("full"); });
+});
+
+// 7 split text
+document.querySelectorAll(".split").forEach(function (h) {
+  var i = 0;
+  h.innerHTML = h.dataset.lines.split("|").map(function (line) {
+    return '<span class="ln">' + Array.from(line).map(function (ch) {
+      return '<span class="ch" style="transition-delay:' + (i++ * 0.055) + 's">' + (ch === " " ? "&nbsp;" : ch) + "</span>";
+    }).join("") + "</span>";
+  }).join("");
+});
+
+// scroll-triggered demos + replay
+var io = new IntersectionObserver(function (es) {
+  es.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } });
+}, { threshold: .35 });
+function play(el) {
+  if (el.classList.contains("d13")) countUp(el);
+  el.classList.add("go");
+}
+document.querySelectorAll(".d6, .d7 .split, .d13").forEach(function (el) { io.observe(el); });
+document.querySelectorAll("[data-replay]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    document.querySelectorAll(b.dataset.replay).forEach(function (el) {
+      el.classList.remove("go"); void el.offsetWidth;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { play(el); }); });
+    });
+  });
+});
+function countUp(root) {
+  root.querySelectorAll("[data-to]").forEach(function (b) {
+    var to = +b.dataset.to, suf = b.dataset.suf || "", t0 = performance.now(), dur = 1800;
+    (function step(now) {
+      var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      b.textContent = Math.round(to * e) + (p === 1 ? suf : "");
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  });
+}
+
+// 10 particles
+(function () {
+  var box = document.querySelector(".dust"), cv = box.querySelector("canvas"), cx = cv.getContext("2d");
+  var W, H, dpr = Math.min(2, window.devicePixelRatio || 1), P = [], mouse = { x: -999, y: -999 };
+  function size() { W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener("resize", size);
+  for (var i = 0; i < 70; i++) P.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .4, v: Math.random() * .25 + .08, p: Math.random() * 6.28, dx: 0, dy: 0 });
+  box.addEventListener("pointermove", function (e) { var r = box.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  box.addEventListener("pointerleave", function () { mouse.x = mouse.y = -999; });
+  (function frame(t) {
+    cx.clearRect(0, 0, W, H);
+    P.forEach(function (q) {
+      q.y -= q.v; q.x += Math.sin(t / 2400 + q.p) * .15;
+      var ddx = q.x - mouse.x, ddy = q.y - mouse.y, d = Math.hypot(ddx, ddy);
+      if (d < 90) { q.dx += ddx / d * .6; q.dy += ddy / d * .6; }
+      q.dx *= .92; q.dy *= .92; q.x += q.dx; q.y += q.dy;
+      if (q.y < -5) { q.y = H + 5; q.x = Math.random() * W; }
+      var a = .35 + Math.sin(t / 600 + q.p) * .3;
+      cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 6.28);
+      cx.fillStyle = "rgba(179,154,112," + a + ")"; cx.shadowColor = "rgba(214,186,130,.9)"; cx.shadowBlur = 6; cx.fill();
+    });
+    requestAnimationFrame(frame);
+  })(0);
+})();
+
+// 11 magnetic + ripple
+document.querySelectorAll(".mag").forEach(function (b) {
+  var s = b.querySelector("span");
+  b.addEventListener("pointermove", function (e) {
+    var r = b.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+    b.style.transform = "translate(" + x * .3 + "px," + y * .4 + "px)"; s.style.transform = "translate(" + x * .12 + "px," + y * .15 + "px)";
+  });
+  b.addEventListener("pointerleave", function () { b.style.transform = ""; s.style.transform = ""; });
+});
+document.querySelectorAll(".rip").forEach(function (b) {
+  b.addEventListener("pointerdown", function (e) {
+    var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, w = document.createElement("i");
+    w.className = "ripple"; w.style.cssText = "width:" + d + "px;height:" + d + "px;left:" + (e.clientX - r.left - d / 2) + "px;top:" + (e.clientY - r.top - d / 2) + "px";
+    b.appendChild(w); setTimeout(function () { w.remove(); }, 900);
+  });
+});
+
+// 12 cursor
+(function () {
+  var zone = document.querySelector(".d12 .zone"), dot = document.querySelector(".cur-dot"), ring = document.querySelector(".cur-ring");
+  var x = 0, y = 0, rx = 0, ry = 0;
+  zone.addEventListener("pointerenter", function () { document.body.classList.add("on"); });
+  zone.addEventListener("pointerleave", function () { document.body.classList.remove("on"); });
+  zone.addEventListener("pointermove", function (e) { x = e.clientX; y = e.clientY; dot.style.transform = "translate(" + x + "px," + y + "px)"; ring.classList.toggle("big", !!e.target.closest(".card")); });
+  (function loop() { rx += (x - rx) * .16; ry += (y - ry) * .16; ring.style.transform = "translate(" + rx + "px," + ry + "px)"; requestAnimationFrame(loop); })();
+})();
+
+// 14 marquee
+(function () {
+  var names = ["Thermage FLX", "HydraFacial", "IPL", "TEO Hydration", "Gold RF", "TriPollar", "SkinCeuticals", "Maria Galland"];
+  var html = names.map(function (n) { return "<span>" + n + "</span><span>✦</span>"; }).join("");
+  document.getElementById("mq").innerHTML = html + html;
+})();
+
+// 15 stack
+(function () {
+  var ids = ["thermage", "hydrafacial", "ipl", "teo"], st = document.getElementById("stack");
+  st.innerHTML = ids.map(function (id, i) {
+    var t = T[id];
+    return '<div class="s"><img src="' + img(id) + '" alt=""><div class="t"><small>0' + (i + 1) + " · " + t[0] + '</small><h3>' + t[1] + '</h3><p>' + t[2] + "</p></div></div>";
+  }).join("");
+  var cards = st.querySelectorAll(".s");
+  addEventListener("scroll", function () {
+    cards.forEach(function (c, i) {
+      var next = cards[i + 1]; if (!next) return;
+      var a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, 1 - (b.top - a.top) / a.height));
+      c.style.transform = "scale(" + (1 - p * .06) + ")"; c.style.filter = "brightness(" + (1 - p * .12) + ")";
+    });
+  }, { passive: true });
+})();
+
+// 16 page transition
+(function () {
+  var pages = [["首页", "点右上角按钮模拟切换"], ["服务项目", "一层幕布带着 logo 滑过"], ["关于我们", "比白屏一闪更有质感"]], k = 0;
+  var veil = document.getElementById("veil"), pg = document.getElementById("pg");
+  document.getElementById("pt-btn").addEventListener("click", function () {
+    veil.classList.remove("run"); void veil.offsetWidth; veil.classList.add("run");
+    setTimeout(function () { k = (k + 1) % pages.length; pg.innerHTML = "<div><h3>" + pages[k][0] + "</h3><p>" + pages[k][1] + "</p></div>"; }, 650);
+  });
+})();
+</script>
+</body>
+</html>
