@@ -101,14 +101,9 @@ function openStatus(lang) {
 function wechatBlock(lang, compact = false) {
   const L = (o) => o[lang];
   const qr = exists(site.wechatQr)
-    ? `<img class="qr" src="${u(site.wechatQr)}" alt="${L(t.contactPage.wechatScan)}" width="180" height="180" loading="lazy">`
+    ? `<img class="qr" src="${u(site.wechatQr)}" alt="${L(t.contactPage.wechatScan)}" width="240" height="240" loading="lazy">`
     : `<div class="qr qr-placeholder" aria-hidden="true">${icon("chat")}<span>WeChat QR</span></div>`;
-  const id = site.wechatId
-    ? `<p class="wechat-id">${L(t.contactPage.wechatId)}: <strong>${esc(site.wechatId)}</strong> <button class="copy" data-copy="${esc(site.wechatId)}" data-done="${L(t.contactPage.copied)}">${L(t.contactPage.copy)}</button></p>
-       <a class="btn btn-sm btn-wechat" href="weixin://" data-copy="${esc(site.wechatId)}">${icon("chat")} ${L(t.contactPage.openWechat)}</a>
-       <p class="wechat-hint" hidden>${L(t.contactPage.wechatHint)}</p>`
-    : "";
-  return `<div class="wechat${compact ? " wechat-compact" : ""}">${qr}<div><p class="wechat-label">${icon("chat")} ${L(t.contactPage.wechatScan)}</p>${id}</div></div>`;
+  return `<div class="wechat${compact ? " wechat-compact" : ""}">${qr}<div><p class="wechat-label">${icon("chat")} ${L(t.contactPage.wechatScan)}</p><p class="qr-hint-touch">${L(t.contactPage.qrHintTouch)}</p></div></div>`;
 }
 
 function footer(lang) {

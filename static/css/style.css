@@ -472,3 +472,9 @@ h1, h2, h3, .lead, .section-head p, .cta-band p, .empty p, .scard-body p, .why-i
 .wechat p { text-wrap: wrap; }
 .wechat-label, .wechat-id { white-space: nowrap; }
 @media (max-width: 400px) { .wechat-label, .wechat-id { white-space: normal; } }
+
+/* WeChat: QR only (no ID). The save-and-scan hint only shows on touch screens. */
+.qr { width: 150px; height: 150px; border-radius: 12px; background: none; }
+.qr-hint-touch { display: none; margin: 8px 0 0; font-size: .85rem; color: var(--coffee-2); max-width: 22em; white-space: normal; }
+@media (hover: none) { .qr-hint-touch { display: block; } }
+@media (max-width: 480px) { .qr { width: 180px; height: 180px; } }

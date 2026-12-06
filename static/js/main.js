@@ -66,17 +66,6 @@
   setInterval(update, 60000);
 })();
 
-// Copy WeChat ID
-document.querySelectorAll("button.copy[data-copy]").forEach(function (b) {
-  b.addEventListener("click", function () {
-    var txt = b.dataset.copy, orig = b.textContent;
-    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(
-      function () { b.textContent = b.dataset.done; setTimeout(function () { b.textContent = orig; }, 1600); },
-      function () { window.prompt("WeChat ID", txt); }
-    );
-  });
-});
-
 // Hide promotions past their end date (in case the site wasn't rebuilt)
 (function () {
   var today = new Date().toISOString().slice(0, 10);
@@ -84,21 +73,6 @@ document.querySelectorAll("button.copy[data-copy]").forEach(function (b) {
     if (p.dataset.until && p.dataset.until < today) p.remove();
   });
 })();
-
-// "Copy ID & open WeChat": there is no public link that opens a follow/add page
-// from an outside browser, so copy the ID, then launch WeChat for the user to paste.
-document.querySelectorAll("a.btn-wechat[data-copy]").forEach(function (a) {
-  a.addEventListener("click", function (e) {
-    e.preventDefault();
-    var hint = a.parentNode.querySelector(".wechat-hint");
-    function go() {
-      if (hint) hint.hidden = false;
-      setTimeout(function () { window.location.href = "weixin://"; }, 350);
-    }
-    if (navigator.clipboard) navigator.clipboard.writeText(a.dataset.copy).then(go, go);
-    else go();
-  });
-});
 
 // Motion: scroll reveal, card spotlight, header shadow
 (function () {

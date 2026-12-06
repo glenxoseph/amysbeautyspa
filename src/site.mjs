@@ -8,8 +8,7 @@ export const site = {
   phoneDisplay: "(604) 616-8672",
   phoneTel: "+16046168672",
   email: "amysbeautyspa@gmail.com",
-  // WeChat Official Account (公众号) used for booking.
-  wechatId: "amyfeivan",
+  // Booking is by WeChat: the QR is the owner's WeChat contact card (u.wechat.com link).
   // Drop the QR image at static/img/wechat-qr.png (square, ~600px). Shown when present.
   wechatQr: "img/wechat-qr.png",
   address: {
@@ -140,12 +139,9 @@ export const t = {
     intro: { en: "We take bookings by WeChat and phone, so we can understand your needs and arrange the right practitioner and time for you.", sc: "我们通过微信和电话接受预约，以便了解您的需求，为您安排合适的美容师和时间。", hk: "我們透過微信及電話接受預約，以便了解您的需要，為您安排合適的美容師及時間。", tc: "我們透過微信與電話接受預約，以便了解您的需求，為您安排合適的美容師與時段。" },
     bookTitle: { en: "How to Book", sc: "预约方式", hk: "預約方式", tc: "預約方式" },
     wechat: { en: "WeChat", sc: "微信", hk: "微信", tc: "微信" },
-    wechatScan: { en: "Follow us on WeChat", sc: "关注微信公众号", hk: "關注微信公眾號", tc: "追蹤微信公眾號" },
-    wechatId: { en: "Official Account", sc: "公众号", hk: "公眾號", tc: "公眾號" },
-    openWechat: { en: "Copy ID & open WeChat", sc: "复制并打开微信", hk: "複製並開啟微信", tc: "複製並開啟微信" },
-    wechatHint: { en: "ID copied — paste it into WeChat search to follow and message us.", sc: "已复制公众号，在微信顶部搜索框粘贴即可关注并留言预约。", hk: "已複製公眾號，在微信頂部搜尋欄貼上即可關注並留言預約。", tc: "已複製公眾號，在微信上方搜尋欄貼上即可追蹤並留言預約。" },
-    copy: { en: "Copy", sc: "复制", hk: "複製", tc: "複製" },
-    copied: { en: "Copied", sc: "已复制", hk: "已複製", tc: "已複製" },
+    wechatScan: { en: "Scan to add us on WeChat", sc: "扫码添加微信", hk: "掃碼加微信", tc: "掃碼加入微信" },
+    // Phones can't scan their own screen: tell them to save the QR and pick it in WeChat's scanner.
+    qrHintTouch: { en: "On your phone? Press and hold to save the code, then open it from your photos in WeChat → Scan.", sc: "用手机浏览？长按保存二维码，再在微信「扫一扫」中从相册选取。", hk: "用手機瀏覽？長按儲存二維碼，再於微信「掃一掃」中從相簿選取。", tc: "用手機瀏覽？長按儲存 QR Code，再於微信「掃一掃」中從相簿選取。" },
     phone: { en: "Phone", sc: "电话", hk: "電話", tc: "電話" },
     email: { en: "Email", sc: "邮箱", hk: "電郵", tc: "電子郵件" },
     hoursTitle: { en: "Opening Hours", sc: "营业时间", hk: "營業時間", tc: "營業時間" },
