@@ -108,7 +108,7 @@ export const t = {
 
   treatmentsPage: {
     title: { en: "Treatments", sc: "服务项目", hk: "服務項目", tc: "服務項目" },
-    intro: { en: "From advanced aesthetic technology to classic facial and body care. Every treatment begins with a consultation so we can recommend what's right for you.", sc: "从科技医美到经典面部与身体护理。每项护理前，我们都会先为您进行专业咨询，推荐最适合您的方案。", hk: "由科技醫美到經典面部及身體護理。每項護理前，我們都會先為您進行專業諮詢，推薦最適合您的方案。", tc: "從科技醫美到經典臉部與身體護理。每項療程前，我們都會先為您進行專業諮詢，推薦最適合您的方案。" },
+    intro: { en: "From advanced aesthetic technology to classic facial and body care.", sc: "从科技医美到经典面部与身体护理。", hk: "由科技醫美到經典面部及身體護理。", tc: "從科技醫美到經典臉部與身體護理。" },
     pricing: { en: "Pricing depends on your consultation and treatment plan — ask us on WeChat or by phone.", sc: "价格根据咨询结果和护理方案而定，欢迎微信或电话查询。", hk: "價錢按諮詢結果及護理方案而定，歡迎微信或電話查詢。", tc: "價格依諮詢結果與療程規劃而定，歡迎微信或電話洽詢。" },
   },
 
