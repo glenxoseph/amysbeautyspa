@@ -24,8 +24,10 @@ export const site = {
   mapsEmbed:
     "https://www.google.com/maps?q=Amy%27s+Beauty+Spa,+7780+Royal+Oak+Ave,+Burnaby,+BC&z=15&output=embed",
   timeZone: "America/Vancouver",
-  // 0 = Sunday. [open, close] in 24h; null = closed.
-  hours: [null, [10, 20], [10, 20], [10, 20], [10, 20], [10, 20], [10, 20]],
+  // 0 = Sunday. [open, close] in 24h; null = closed. Closed Thursdays.
+  hours: [[10, 20], [10, 20], [10, 20], [10, 20], null, [10, 20], [10, 20]],
+  // Also closed on all B.C. statutory holidays (dates computed in build.mjs).
+  closedOnStatHolidays: true,
 };
 
 // ============================================================
@@ -160,14 +162,17 @@ export const t = {
     hk: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
     tc: ["週日", "週一", "週二", "週三", "週四", "週五", "週六"],
   },
-  monSat: { en: "Mon – Sat", sc: "周一至周六", hk: "星期一至六", tc: "週一至週六" },
-  sunday: { en: "Sunday", sc: "周日", hk: "星期日", tc: "週日" },
+  monWed: { en: "Mon – Wed", sc: "周一至周三", hk: "星期一至三", tc: "週一至週三" },
+  thursday: { en: "Thursday", sc: "周四", hk: "星期四", tc: "週四" },
+  friSun: { en: "Fri – Sun", sc: "周五至周日", hk: "星期五至日", tc: "週五至週日" },
+  statHolidays: { en: "B.C. statutory holidays", sc: "BC省法定节假日", hk: "BC省法定假期", tc: "BC省國定假日" },
   closed: { en: "Closed", sc: "休息", hk: "休息", tc: "公休" },
   status: {
     open: { en: "Open now", sc: "营业中", hk: "營業中", tc: "營業中" },
     closed: { en: "Closed now", sc: "休息中", hk: "休息中", tc: "休息中" },
     soon: { en: "Opening soon", sc: "即将营业", hk: "即將營業", tc: "即將營業" },
     closing: { en: "Closing soon", sc: "即将打烊", hk: "即將關門", tc: "即將打烊" },
+    holiday: { en: "Closed for the statutory holiday", sc: "法定节假日休息", hk: "法定假期休息", tc: "國定假日公休" },
     // Shown after "Closing soon" / "Closed now": {when} is today, tomorrow or a dated day, {time} the opening hour.
     reopen: { en: "Reopens {when} at {time}", sc: "{when}{time}继续营业", hk: "{when}{time}照常營業", tc: "{when}{time}繼續營業" },
     opensToday: { en: "Opens today at {time}", sc: "今日{time}开始营业", hk: "今日{time}開始營業", tc: "今天{time}開始營業" },

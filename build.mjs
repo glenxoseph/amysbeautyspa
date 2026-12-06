@@ -87,15 +87,46 @@ function header(lang, page) {
 function hoursList(lang) {
   const L = (o) => o[lang];
   return `<dl class="hours">
-    <div><dt>${L(t.monSat)}</dt><dd>10:00 – 20:00</dd></div>
-    <div><dt>${L(t.sunday)}</dt><dd>${L(t.closed)}</dd></div>
+    <div><dt>${L(t.monWed)}</dt><dd>10:00 – 20:00</dd></div>
+    <div><dt>${L(t.thursday)}</dt><dd>${L(t.closed)}</dd></div>
+    <div><dt>${L(t.friSun)}</dt><dd>10:00 – 20:00</dd></div>
+    <div><dt>${L(t.statHolidays)}</dt><dd>${L(t.closed)}</dd></div>
   </dl>`;
 }
+
+// B.C. statutory holidays (Employment Standards Act), as YYYY-MM-DD.
+// The shop closes on the day itself; the site rebuilds daily, so we ship this year and the next two.
+function bcStatHolidays(year) {
+  const iso = (m, d) => new Date(Date.UTC(year, m - 1, d)).toISOString().slice(0, 10);
+  const nthMonday = (m, n) => { const first = new Date(Date.UTC(year, m - 1, 1)).getUTCDay(); return iso(m, 1 + ((8 - first) % 7) + 7 * (n - 1)); };
+  // Easter (anonymous Gregorian algorithm); Good Friday is two days before.
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100, d = Math.floor(b / 4), e = b % 4;
+  const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const em = Math.floor((h + l - 7 * m + 114) / 31), ed = ((h + l - 7 * m + 114) % 31) + 1;
+  // Victoria Day: the Monday before May 25.
+  const may24 = new Date(Date.UTC(year, 4, 24)).getUTCDay();
+  return [
+    iso(1, 1),            // New Year's Day
+    nthMonday(2, 3),      // Family Day
+    iso(em, ed - 2),      // Good Friday
+    iso(5, 24 - ((may24 + 6) % 7)), // Victoria Day
+    iso(7, 1),            // Canada Day
+    nthMonday(8, 1),      // B.C. Day
+    nthMonday(9, 1),      // Labour Day
+    iso(9, 30),           // National Day for Truth and Reconciliation
+    nthMonday(10, 2),     // Thanksgiving
+    iso(11, 11),          // Remembrance Day
+    iso(12, 25),          // Christmas Day
+  ];
+}
+const thisYear = +today.slice(0, 4);
+const holidays = site.closedOnStatHolidays ? [thisYear, thisYear + 1, thisYear + 2].flatMap(bcStatHolidays).filter((d) => d >= today) : [];
 
 function openStatus(lang) {
   const labels = Object.fromEntries(Object.entries(t.status).map(([k, v]) => [k, v[lang]]));
   labels.days = t.days[lang];
-  return `<p class="status" data-hours='${JSON.stringify(site.hours)}' data-tz="${site.timeZone}" data-labels='${esc(JSON.stringify(labels))}'><span class="dot"></span><span class="status-text"></span></p>`;
+  return `<p class="status" data-hours='${JSON.stringify(site.hours)}' data-tz="${site.timeZone}" data-holidays='${JSON.stringify(holidays)}' data-labels='${esc(JSON.stringify(labels))}'><span class="dot"></span><span class="status-text"></span></p>`;
 }
 
 function wechatBlock(lang, compact = false) {
@@ -147,7 +178,8 @@ function jsonLd() {
     email: site.email,
     address: { "@type": "PostalAddress", streetAddress: a.street, addressLocality: a.city, addressRegion: a.region, postalCode: a.postal, addressCountry: a.country },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
-    openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "20:00" }],
+    openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Friday", "Saturday", "Sunday"], opens: "10:00", closes: "20:00" }],
+    specialOpeningHoursSpecification: holidays.slice(0, 11).map((d) => ({ "@type": "OpeningHoursSpecification", validFrom: d, validThrough: d, opens: "00:00", closes: "00:00" })),
   });
 }
 

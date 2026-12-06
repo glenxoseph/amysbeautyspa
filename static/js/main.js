@@ -25,7 +25,8 @@
   function fill(tpl, v) { return tpl.replace(/\{(\w+)\}/g, function (_, k) { return v[k] != null ? v[k] : ""; }); }
   function update() {
     els.forEach(function (el) {
-      var hours = JSON.parse(el.dataset.hours);
+      var weekly = JSON.parse(el.dataset.hours);
+      var holidays = JSON.parse(el.dataset.holidays || "[]");
       var L = JSON.parse(el.dataset.labels);
       var parts = {};
       new Intl.DateTimeFormat("en-US", { timeZone: el.dataset.tz, year: "numeric", month: "numeric", day: "numeric", weekday: "short", hour: "numeric", minute: "numeric", hour12: false })
@@ -33,19 +34,25 @@
         .forEach(function (p) { parts[p.type] = p.value; });
       var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
       var now = (parseInt(parts.hour, 10) % 24) + parseInt(parts.minute, 10) / 60;
-      var h = hours[day];
+      // hours for the shop-local day `k` days from today: null on Thursdays and statutory holidays
+      var hoursOn = function (k) {
+        var iso = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day + k)).toISOString().slice(0, 10);
+        return holidays.indexOf(iso) >= 0 ? null : weekly[(day + k) % 7];
+      };
+      var h = hoursOn(0);
+      var holidayToday = !h && weekly[day];
       var state = "closed";
       if (h) {
         if (now >= h[0] && now < h[1]) state = now >= h[1] - 1 ? "closing" : "open";
         else if (now >= h[0] - 1 && now < h[0]) state = "soon";
       }
 
-      var text = L[state];
+      var text = holidayToday && L.holiday ? L.holiday : L[state];
       if ((state === "closing" || state === "closed") && L.reopen) {
         // next opening: later today (before opening time) or the next day with hours
         var k = h && now < h[0] ? 0 : 1;
-        while (k < 8 && !hours[(day + k) % 7]) k++;
-        var next = hours[(day + k) % 7];
+        while (k < 14 && !hoursOn(k)) k++;
+        var next = hoursOn(k);
         if (next) {
           var d = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day + k, 12));
           var when = k === 1 ? L.tomorrow : fill(L.dated, {
