@@ -434,3 +434,9 @@ h1, h2, h3, .art-num, .years { font-variant-numeric: lining-nums; }
 .ln { display: block; }
 h1, h2, h3, .lead, .section-head p, .cta-band p, .empty p, .scard-body p, .why-item p { text-wrap: balance; }
 .about-text p, .story p, .tcard-body p { text-wrap: pretty; }
+
+/* Card hover: only the title grows; tag and colours stay as they are */
+.tcard:hover .tcard-tag { letter-spacing: .16em; }
+.tcard:hover h3, .scard-body h3 a:hover { color: inherit; }
+.tcard h3, .scard-body h3 { transform-origin: 0 50%; transition: transform .5s var(--ease); }
+.tcard:hover h3, .scard-in:hover .scard-body h3 { transform: scale(1.08); }
