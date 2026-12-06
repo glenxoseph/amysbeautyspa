@@ -478,3 +478,16 @@ h1, h2, h3, .lead, .section-head p, .cta-band p, .empty p, .scard-body p, .why-i
 .qr-hint-touch { display: none; margin: 8px 0 0; font-size: .85rem; color: var(--coffee-2); max-width: 22em; white-space: normal; }
 @media (hover: none) { .qr-hint-touch { display: block; } }
 @media (max-width: 480px) { .qr { width: 180px; height: 180px; } }
+
+/* QR: click to open a large version */
+.qr-hint-touch { display: none !important; }
+.qr-open { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; flex: none; transition: transform .4s var(--ease); }
+.qr-open:hover { transform: scale(1.04); }
+.qr-dialog { border: 0; padding: 0; background: none; max-width: none; max-height: none; overflow: visible; }
+.qr-dialog::backdrop { background: rgba(51,48,44,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.qr-dialog img { width: min(82vw, 82vh, 480px); height: auto; border-radius: 20px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.5); cursor: zoom-out; }
+.qr-dialog .qr-close { position: absolute; top: -14px; right: -14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--white); color: var(--coffee); font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+.qr-dialog[open] { animation: qr-in .45s var(--ease); }
+.qr-dialog[open]::backdrop { animation: qr-fade .3s ease; }
+@keyframes qr-in { from { opacity: 0; transform: scale(.85); } }
+@keyframes qr-fade { from { opacity: 0; } }

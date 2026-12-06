@@ -101,9 +101,9 @@ function openStatus(lang) {
 function wechatBlock(lang, compact = false) {
   const L = (o) => o[lang];
   const qr = exists(site.wechatQr)
-    ? `<img class="qr" src="${u(site.wechatQr)}" alt="${L(t.contactPage.wechatScan)}" width="240" height="240" loading="lazy">`
+    ? `<button type="button" class="qr-open" data-qr="${u(site.wechatQr)}" data-close="${L(t.contactPage.close)}" aria-label="${L(t.contactPage.qrEnlarge)}"><img class="qr" src="${u(site.wechatQr)}" alt="${L(t.contactPage.wechatScan)}" width="240" height="240" loading="lazy"></button>`
     : `<div class="qr qr-placeholder" aria-hidden="true">${icon("chat")}<span>WeChat QR</span></div>`;
-  return `<div class="wechat${compact ? " wechat-compact" : ""}">${qr}<div><p class="wechat-label">${icon("chat")} ${L(t.contactPage.wechatScan)}</p><p class="qr-hint-touch">${L(t.contactPage.qrHintTouch)}</p></div></div>`;
+  return `<div class="wechat${compact ? " wechat-compact" : ""}">${qr}<div><p class="wechat-label">${icon("chat")} ${L(t.contactPage.wechatScan)}</p></div></div>`;
 }
 
 function footer(lang) {

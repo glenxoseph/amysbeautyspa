@@ -216,3 +216,27 @@
   spin(0, 180, 450);
   coin.addEventListener("click", function () { if (!busy) spin(angle, angle + 360, 0); });
 })();
+
+// WeChat QR: open a large version in a dialog (click, Esc or the × closes it)
+(function () {
+  var dlg;
+  function open(src, closeLabel, alt) {
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.className = "qr-dialog";
+      dlg.innerHTML = '<img alt=""><button type="button" class="qr-close">×</button>';
+      dlg.addEventListener("click", function () { dlg.close(); });
+      document.body.appendChild(dlg);
+    }
+    var img = dlg.querySelector("img");
+    img.src = src; img.alt = alt || "";
+    dlg.querySelector(".qr-close").setAttribute("aria-label", closeLabel || "Close");
+    if (dlg.showModal) dlg.showModal(); else window.open(src, "_blank");
+  }
+  document.querySelectorAll("[data-qr]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var im = b.querySelector("img") || (b.closest(".wechat") && b.closest(".wechat").querySelector("img.qr"));
+      open(b.dataset.qr, b.dataset.close, im && im.alt);
+    });
+  });
+})();

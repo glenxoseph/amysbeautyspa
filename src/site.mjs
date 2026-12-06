@@ -140,8 +140,8 @@ export const t = {
     bookTitle: { en: "How to Book", sc: "预约方式", hk: "預約方式", tc: "預約方式" },
     wechat: { en: "WeChat", sc: "微信", hk: "微信", tc: "微信" },
     wechatScan: { en: "Scan to add us on WeChat", sc: "扫码添加微信", hk: "掃碼加微信", tc: "掃碼加入微信" },
-    // Phones can't scan their own screen: tell them to save the QR and pick it in WeChat's scanner.
-    qrHintTouch: { en: "On your phone? Press and hold to save the code, then open it from your photos in WeChat → Scan.", sc: "用手机浏览？长按保存二维码，再在微信「扫一扫」中从相册选取。", hk: "用手機瀏覽？長按儲存二維碼，再於微信「掃一掃」中從相簿選取。", tc: "用手機瀏覽？長按儲存 QR Code，再於微信「掃一掃」中從相簿選取。" },
+    qrEnlarge: { en: "View larger", sc: "查看大图", hk: "查看大圖", tc: "查看大圖" },
+    close: { en: "Close", sc: "关闭", hk: "關閉", tc: "關閉" },
     phone: { en: "Phone", sc: "电话", hk: "電話", tc: "電話" },
     email: { en: "Email", sc: "邮箱", hk: "電郵", tc: "電子郵件" },
     hoursTitle: { en: "Opening Hours", sc: "营业时间", hk: "營業時間", tc: "營業時間" },
