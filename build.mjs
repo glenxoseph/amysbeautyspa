@@ -210,6 +210,19 @@ function treatmentCard(lang, tr, i) {
   </article>`;
 }
 
+// Signature treatments on the home page: large cards that stack while scrolling.
+function stackCard(lang, tr, i) {
+  const L = (o) => o[lang];
+  return `<article class="scard">
+    <a class="scard-media" href="${pageUrl(lang, "treatments")}#${tr.id}" tabindex="-1" aria-hidden="true"><img src="${u(tr.img)}" alt="" loading="lazy"></a>
+    <div class="scard-body">
+      <p class="tcard-tag"><span class="scard-num">0${i + 1}</span> · ${esc(L(tr.tag))}</p>
+      <h3><a href="${pageUrl(lang, "treatments")}#${tr.id}">${esc(L(tr.name))}</a></h3>
+      <p>${esc(L(tr.desc))}</p>
+    </div>
+  </article>`;
+}
+
 function pageHead(lang, title, intro) {
   return `<section class="page-head"><div class="wrap narrow"><h1>${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ""}</div></section>`;
 }
@@ -238,6 +251,7 @@ const render = {
     const sig = treatments.filter((x) => x.signature);
     return `
 <section class="hero">
+  <canvas class="hero-dust" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">${L(t.hero.eyebrow)}</p>
@@ -263,8 +277,8 @@ const render = {
       <h2>${L(t.signature.title)}</h2>
       <p class="muted">${L(t.signature.sub)}</p>
     </div>
-    <div class="tgrid tgrid-4">
-      ${sig.map((x, i) => treatmentCard(lang, x, i)).join("")}
+    <div class="stack">
+      ${sig.map((x, i) => stackCard(lang, x, i)).join("")}
     </div>
     <p class="center"><a class="link" href="${pageUrl(lang, "treatments")}">${L(t.signature.all)} ${icon("arrow", "icon icon-sm")}</a></p>
   </div>
