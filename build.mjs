@@ -94,6 +94,7 @@ function hoursList(lang) {
 
 function openStatus(lang) {
   const labels = Object.fromEntries(Object.entries(t.status).map(([k, v]) => [k, v[lang]]));
+  labels.days = t.days[lang];
   return `<p class="status" data-hours='${JSON.stringify(site.hours)}' data-tz="${site.timeZone}" data-labels='${esc(JSON.stringify(labels))}'><span class="dot"></span><span class="status-text"></span></p>`;
 }
 

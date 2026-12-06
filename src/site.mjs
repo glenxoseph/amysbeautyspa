@@ -172,6 +172,12 @@ export const t = {
     closed: { en: "Closed now", sc: "休息中", hk: "休息中", tc: "休息中" },
     soon: { en: "Opening soon", sc: "即将营业", hk: "即將營業", tc: "即將營業" },
     closing: { en: "Closing soon", sc: "即将打烊", hk: "即將關門", tc: "即將打烊" },
+    // Shown after "Closing soon" / "Closed now": {when} is today, tomorrow or a dated day, {time} the opening hour.
+    reopen: { en: "Reopens {when} at {time}", sc: "{when}{time}继续营业", hk: "{when}{time}照常營業", tc: "{when}{time}繼續營業" },
+    opensToday: { en: "Opens today at {time}", sc: "今日{time}开始营业", hk: "今日{time}開始營業", tc: "今天{time}開始營業" },
+    tomorrow: { en: "tomorrow", sc: "明日", hk: "明日", tc: "明天" },
+    dated: { en: "{weekday}, {month} {day}", sc: "{weekday}（{m}月{day}日）", hk: "{weekday}（{m}月{day}日）", tc: "{weekday}（{m}月{day}日）" },
+    hour: { en: "{h12} {ampm}", sc: "{h}点", hk: "{h}點", tc: "{h}點" },
   },
 
   footer: {

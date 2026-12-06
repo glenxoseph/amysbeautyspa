@@ -16,16 +16,19 @@
   });
 })();
 
-// Open / closed status in shop time (America/Vancouver)
+// Open / closed status in shop time (America/Vancouver).
+// "Closing soon" and "Closed now" also say when the shop next opens, e.g.
+// "即将打烊 · 明日10点继续营业" or "即将打烊 · 周一（12月8日）10点继续营业".
 (function () {
   var els = document.querySelectorAll(".status[data-hours]");
   if (!els.length) return;
+  function fill(tpl, v) { return tpl.replace(/\{(\w+)\}/g, function (_, k) { return v[k] != null ? v[k] : ""; }); }
   function update() {
     els.forEach(function (el) {
       var hours = JSON.parse(el.dataset.hours);
-      var labels = JSON.parse(el.dataset.labels);
+      var L = JSON.parse(el.dataset.labels);
       var parts = {};
-      new Intl.DateTimeFormat("en-US", { timeZone: el.dataset.tz, weekday: "short", hour: "numeric", minute: "numeric", hour12: false })
+      new Intl.DateTimeFormat("en-US", { timeZone: el.dataset.tz, year: "numeric", month: "numeric", day: "numeric", weekday: "short", hour: "numeric", minute: "numeric", hour12: false })
         .formatToParts(new Date())
         .forEach(function (p) { parts[p.type] = p.value; });
       var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
@@ -36,8 +39,27 @@
         if (now >= h[0] && now < h[1]) state = now >= h[1] - 1 ? "closing" : "open";
         else if (now >= h[0] - 1 && now < h[0]) state = "soon";
       }
+
+      var text = L[state];
+      if ((state === "closing" || state === "closed") && L.reopen) {
+        // next opening: later today (before opening time) or the next day with hours
+        var k = h && now < h[0] ? 0 : 1;
+        while (k < 8 && !hours[(day + k) % 7]) k++;
+        var next = hours[(day + k) % 7];
+        if (next) {
+          var d = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day + k, 12));
+          var when = k === 1 ? L.tomorrow : fill(L.dated, {
+            weekday: /^[A-Za-z]/.test(L.days[0]) ? d.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }) : L.days[(day + k) % 7],
+            month: d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
+            m: d.getUTCMonth() + 1, day: d.getUTCDate()
+          });
+          var oh = Math.floor(next[0]), om = Math.round((next[0] - oh) * 60);
+          var time = fill(L.hour, { h: oh + (om ? ":" + String(om).padStart(2, "0") : ""), h12: ((oh + 11) % 12 + 1) + (om ? ":" + String(om).padStart(2, "0") : ""), ampm: oh < 12 ? "AM" : "PM" });
+          text += " · " + fill(k === 0 ? L.opensToday : L.reopen, { when: when, time: time });
+        }
+      }
       el.className = "status is-" + (state === "closing" ? "soon" : state);
-      el.querySelector(".status-text").textContent = labels[state];
+      el.querySelector(".status-text").textContent = text;
     });
   }
   update();
