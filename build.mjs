@@ -1,0 +1,451 @@
+// Zero-dependency static site builder. Usage: node build.mjs
+// Env: SITE_BASE  — URL prefix, "/" for a custom domain (default), "/repo/" for github.io previews.
+import fs from "node:fs";
+import crypto from "node:crypto";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { site, langs, t, categories, treatments, promotions, gallery } from "./src/site.mjs";
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const OUT = path.join(ROOT, "dist");
+const STATIC = path.join(ROOT, "static");
+let BASE = process.env.SITE_BASE || "/";
+if (!BASE.startsWith("/")) BASE = "/" + BASE;
+if (!BASE.endsWith("/")) BASE += "/";
+
+// The Gallery page only appears once src/site.mjs has gallery photos.
+const PAGES = ["home", "treatments", "about", "promotions", ...(gallery.length ? ["gallery"] : []), "contact"];
+const slug = (page) => (page === "home" ? "" : page + "/");
+// Static files get a content-hash query (?v=…) so browsers fetch the new copy after a change.
+const u = (p = "") => {
+  const rel = p.replace(/^\//, "").split(/[?#]/)[0];
+  const file = rel && path.join(STATIC, rel);
+  if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile() || p.includes("?")) return BASE + p.replace(/^\//, "");
+  const v = crypto.createHash("md5").update(fs.readFileSync(file)).digest("hex").slice(0, 8);
+  return BASE + rel + "?v=" + v;
+};
+const pageUrl = (lang, page) => u(`${lang}/${slug(page)}`);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const exists = (rel) => fs.existsSync(path.join(STATIC, rel));
+const today = new Date().toISOString().slice(0, 10);
+
+// ---------------------------------------------------------------- icons
+const ic = {
+  award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+  team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14c2.4.3 4 2.3 4 5"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+  phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+const icon = (name, cls = "icon") =>
+  `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[name]}</svg>`;
+
+// ---------------------------------------------------------------- partials
+function header(lang, page) {
+  const L = (o) => o[lang];
+  const links = PAGES.filter((p) => p !== "home")
+    .map((p) => `<a href="${pageUrl(lang, p)}"${p === page ? ' aria-current="page"' : ""}>${L(t.nav[p])}</a>`)
+    .join("");
+  const langLinks = langs
+    .map((l) => `<a href="${pageUrl(l.code, page)}" hreflang="${l.htmlLang}" lang="${l.htmlLang}"${l.code === lang ? ' aria-current="true"' : ""}>${l.label}</a>`)
+    .join("");
+  return `
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="${pageUrl(lang, "home")}">
+      <img src="${u("img/logo.png")}" alt="" width="40" height="40">
+      <span class="brand-name">Amy's Beauty Spa</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      ${links}
+      <a class="btn btn-sm nav-book" href="${pageUrl(lang, "contact")}#book">${L(t.nav.book)}</a>
+    </nav>
+    <div class="header-tools">
+      <details class="lang">
+        <summary aria-label="${L(t.nav.language)}">${icon("globe")}<span>${langs.find((l) => l.code === lang).label}</span></summary>
+        <div class="lang-menu">${langLinks}</div>
+      </details>
+      <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="${L(t.nav.menu)}"><span></span><span></span></button>
+    </div>
+  </div>
+</header>`;
+}
+
+function hoursList(lang) {
+  const L = (o) => o[lang];
+  return `<dl class="hours">
+    <div><dt>${L(t.monSat)}</dt><dd>10:00 – 20:00</dd></div>
+    <div><dt>${L(t.sunday)}</dt><dd>${L(t.closed)}</dd></div>
+  </dl>`;
+}
+
+function openStatus(lang) {
+  const labels = Object.fromEntries(Object.entries(t.status).map(([k, v]) => [k, v[lang]]));
+  return `<p class="status" data-hours='${JSON.stringify(site.hours)}' data-tz="${site.timeZone}" data-labels='${esc(JSON.stringify(labels))}'><span class="dot"></span><span class="status-text"></span></p>`;
+}
+
+function wechatBlock(lang, compact = false) {
+  const L = (o) => o[lang];
+  const qr = exists(site.wechatQr)
+    ? `<img class="qr" src="${u(site.wechatQr)}" alt="${L(t.contactPage.wechatScan)}" width="180" height="180" loading="lazy">`
+    : `<div class="qr qr-placeholder" aria-hidden="true">${icon("chat")}<span>WeChat QR</span></div>`;
+  const id = site.wechatId
+    ? `<p class="wechat-id">${L(t.contactPage.wechatId)}: <strong>${esc(site.wechatId)}</strong> <button class="copy" data-copy="${esc(site.wechatId)}" data-done="${L(t.contactPage.copied)}">${L(t.contactPage.copy)}</button></p>
+       <a class="btn btn-sm btn-wechat" href="weixin://" data-copy="${esc(site.wechatId)}">${icon("chat")} ${L(t.contactPage.openWechat)}</a>
+       <p class="wechat-hint" hidden>${L(t.contactPage.wechatHint)}</p>`
+    : "";
+  return `<div class="wechat${compact ? " wechat-compact" : ""}">${qr}<div><p class="wechat-label">${icon("chat")} ${L(t.contactPage.wechatScan)}</p>${id}</div></div>`;
+}
+
+function footer(lang) {
+  const L = (o) => o[lang];
+  const a = site.address;
+  return `
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-footer" href="${pageUrl(lang, "home")}"><img src="${u("img/logo.png")}" alt="" width="44" height="44"><span class="brand-name">Amy's Beauty Spa</span></a>
+      <p class="muted">${L(t.brandLine)}</p>
+    </div>
+    <div>
+      <h3>${L(t.contactPage.addressTitle)}</h3>
+      <p><a href="${site.mapsLink}" target="_blank" rel="noopener">${a.street}<br>${a.city}, ${a.region} ${a.postal}</a></p>
+      <p><a href="tel:${site.phoneTel}">${site.phoneDisplay}</a><br><a href="mailto:${site.email}">${site.email}</a></p>
+    </div>
+    <div>
+      <h3>${L(t.contactPage.hoursTitle)}</h3>
+      ${hoursList(lang)}
+    </div>
+    <nav aria-label="Footer">
+      ${PAGES.map((p) => `<a href="${pageUrl(lang, p)}">${L(t.nav[p])}</a>`).join("")}
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>${L(t.footer.disclaimer)}</p>
+    <p>© ${new Date().getFullYear()} Amy's Beauty Spa. ${L(t.footer.rights)}</p>
+  </div>
+</footer>`;
+}
+
+function jsonLd() {
+  const a = site.address;
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    name: site.name,
+    url: site.domain,
+    image: site.domain + "/img/logo.png",
+    telephone: site.phoneTel,
+    email: site.email,
+    address: { "@type": "PostalAddress", streetAddress: a.street, addressLocality: a.city, addressRegion: a.region, postalCode: a.postal, addressCountry: a.country },
+    geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
+    openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "20:00" }],
+  });
+}
+
+function layout(lang, page, body) {
+  const L = (o) => o[lang];
+  const l = langs.find((x) => x.code === lang);
+  const title = page === "home" ? L(t.meta.home.title) : `${L(t.meta[page].title)} | Amy's Beauty Spa`;
+  const desc = L(t.meta.home.desc);
+  const canonical = site.domain + `/${lang}/${slug(page)}`;
+  const alternates = langs.map((x) => `<link rel="alternate" hreflang="${x.htmlLang}" href="${site.domain}/${x.code}/${slug(page)}">`).join("\n  ");
+  return `<!DOCTYPE html>
+<html lang="${l.htmlLang}" data-lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(desc)}">
+  <link rel="canonical" href="${canonical}">
+  ${alternates}
+  <link rel="alternate" hreflang="x-default" href="${site.domain}/en/${slug(page)}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${site.domain}/img/logo.png">
+  <meta name="theme-color" content="#F7F4EE">
+  <link rel="icon" href="${u("favicon.ico")}" sizes="any">
+  <link rel="icon" type="image/png" href="${u("img/favicon.png")}">
+  <link rel="apple-touch-icon" href="${u("img/apple-touch-icon.png")}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="${u("css/style.css")}">
+  ${page === "home" ? `<script type="application/ld+json">${jsonLd()}</script>` : ""}
+</head>
+<body class="page-${page}">
+<a class="skip" href="#main">Skip to content</a>
+${header(lang, page)}
+<main id="main">
+${body}
+</main>
+${footer(lang)}
+<script src="${u("js/main.js")}" defer></script>
+</body>
+</html>`;
+}
+
+// ---------------------------------------------------------------- page pieces
+function treatmentCard(lang, tr, i) {
+  const L = (o) => o[lang];
+  const art = tr.img && exists(tr.img)
+    ? `<img src="${u(tr.img)}" alt="${esc(L(tr.name))}" loading="lazy">`
+    : `<div class="art art-${tr.cat}" aria-hidden="true"><span class="art-num">${String(i + 1).padStart(2, "0")}</span><span class="art-word">${esc(tr.name.en)}</span></div>`;
+  return `<article class="tcard" id="${tr.id}">
+    <div class="tcard-media">${art}</div>
+    <div class="tcard-body">
+      <p class="tcard-tag">${esc(L(tr.tag))}</p>
+      <h3>${esc(L(tr.name))}</h3>
+      <p>${esc(L(tr.desc))}</p>
+    </div>
+  </article>`;
+}
+
+function pageHead(lang, title, intro) {
+  return `<section class="page-head"><div class="wrap narrow"><h1>${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ""}</div></section>`;
+}
+
+function ctaBand(lang) {
+  const L = (o) => o[lang];
+  return `<section class="cta-band">
+  <div class="wrap cta-grid">
+    <div>
+      <h2>${L(t.cta.title)}</h2>
+      <p>${L(t.cta.text)}</p>
+      <div class="btn-row">
+        <a class="btn" href="${pageUrl(lang, "contact")}#book">${L(t.nav.book)}</a>
+        <a class="btn btn-ghost" href="tel:${site.phoneTel}">${icon("phone")} ${site.phoneDisplay}</a>
+      </div>
+    </div>
+    ${wechatBlock(lang, true)}
+  </div>
+</section>`;
+}
+
+// ---------------------------------------------------------------- pages
+const render = {
+  home(lang) {
+    const L = (o) => o[lang];
+    const sig = treatments.filter((x) => x.signature);
+    return `
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">${L(t.hero.eyebrow)}</p>
+      <h1><span>${L(t.hero.title1)}</span><span>${L(t.hero.title2)}</span></h1>
+      <p class="lead">${L(t.hero.sub)}</p>
+      <div class="btn-row">
+        <a class="btn" href="${pageUrl(lang, "contact")}#book">${L(t.hero.cta)}</a>
+        <a class="btn btn-ghost" href="${pageUrl(lang, "treatments")}">${L(t.hero.cta2)}</a>
+      </div>
+      ${openStatus(lang)}
+    </div>
+    <div class="hero-mark" aria-hidden="true">
+      <div class="ring"></div>
+      <img src="${u("img/logo.png")}" alt="" width="320" height="320">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>${L(t.signature.title)}</h2>
+      <p class="muted">${L(t.signature.sub)}</p>
+    </div>
+    <div class="tgrid tgrid-4">
+      ${sig.map((x, i) => treatmentCard(lang, x, i)).join("")}
+    </div>
+    <p class="center"><a class="link" href="${pageUrl(lang, "treatments")}">${L(t.signature.all)} ${icon("arrow", "icon icon-sm")}</a></p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head"><h2>${L(t.why.title)}</h2></div>
+    <div class="why">
+      ${t.why.items.map((w) => `<div class="why-item">${icon(w.icon, "icon icon-lg")}<h3>${L(w.title)}</h3><p>${L(w.text)}</p></div>`).join("")}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow story">
+    <p class="eyebrow">${L(t.story.eyebrow)}</p>
+    <h2>${L(t.story.title)}</h2>
+    <p>${L(t.aboutPage.p1)}</p>
+    <a class="link" href="${pageUrl(lang, "about")}">${L(t.story.more)} ${icon("arrow", "icon icon-sm")}</a>
+  </div>
+</section>
+
+${ctaBand(lang)}`;
+  },
+
+  treatments(lang) {
+    const L = (o) => o[lang];
+    const cats = categories
+      .map((c) => {
+        const items = treatments.filter((x) => x.cat === c.id);
+        return `<section class="section cat" id="${c.id}">
+  <div class="wrap">
+    <div class="section-head left"><h2>${L(c.name)}</h2><p class="muted">${L(c.text)}</p></div>
+    <div class="tgrid">${items.map((x, i) => treatmentCard(lang, x, i)).join("")}</div>
+  </div>
+</section>`;
+      })
+      .join("");
+    const tabs = categories.map((c) => `<a href="#${c.id}">${L(c.name)}</a>`).join("");
+    return `${pageHead(lang, L(t.treatmentsPage.title), L(t.treatmentsPage.intro))}
+<nav class="tabs" aria-label="${L(t.treatmentsPage.title)}"><div class="wrap">${tabs}</div></nav>
+${cats}
+<div class="wrap narrow"><p class="note">${L(t.treatmentsPage.pricing)}</p></div>
+${ctaBand(lang)}`;
+  },
+
+  about(lang) {
+    const L = (o) => o[lang];
+    return `${pageHead(lang, L(t.aboutPage.title))}
+<section class="section">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <p class="eyebrow">${L(t.story.eyebrow)}</p>
+      <h2>${L(t.story.title)}</h2>
+      <p>${L(t.aboutPage.p1)}</p>
+      <p>${L(t.aboutPage.p2)}</p>
+      <p>${L(t.aboutPage.p3)}</p>
+    </div>
+    <div class="about-mark" aria-hidden="true"><img src="${u("img/logo.png")}" alt="" width="280" height="280"><span class="years">11<sup>+</sup></span></div>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head"><h2>${L(t.aboutPage.valuesTitle)}</h2></div>
+    <div class="why">
+      ${t.why.items.map((w) => `<div class="why-item">${icon(w.icon, "icon icon-lg")}<h3>${L(w.title)}</h3><p>${L(w.text)}</p></div>`).join("")}
+    </div>
+  </div>
+</section>
+${ctaBand(lang)}`;
+  },
+
+  promotions(lang) {
+    const L = (o) => o[lang];
+    const live = promotions.filter((p) => !p.until || p.until >= today);
+    const list = live.length
+      ? `<div class="promo-grid">${live
+          .map((p) => `<figure class="promo" data-until="${p.until || ""}"><img src="${u(p.image)}" alt="${esc(L(p.title))}" loading="lazy"><figcaption><strong>${esc(L(p.title))}</strong>${p.until ? `<span>${L(t.promotionsPage.until)} ${p.until}</span>` : ""}</figcaption></figure>`)
+          .join("")}</div>`
+      : "";
+    return `${pageHead(lang, L(t.promotionsPage.title), L(t.promotionsPage.intro))}
+<section class="section">
+  <div class="wrap">
+    ${list}
+    <div class="empty${live.length ? " empty-after" : ""}">
+      <p>${L(t.promotionsPage.empty)}</p>
+      ${wechatBlock(lang)}
+    </div>
+  </div>
+</section>`;
+  },
+
+  gallery(lang) {
+    const L = (o) => o[lang];
+    const body = gallery.length
+      ? `<div class="gallery-grid">${gallery
+          .map((g) => `<figure><img src="${u(g.image)}" alt="${esc(L(g.caption))}" loading="lazy"><figcaption>${esc(L(g.caption))}</figcaption></figure>`)
+          .join("")}</div><p class="note">${L(t.galleryPage.note)}</p>`
+      : `<div class="empty"><p>${L(t.galleryPage.empty)}</p><a class="btn" href="${pageUrl(lang, "contact")}#book">${L(t.nav.book)}</a></div>`;
+    return `${pageHead(lang, L(t.galleryPage.title), L(t.galleryPage.intro))}
+<section class="section"><div class="wrap">${body}</div></section>`;
+  },
+
+  contact(lang) {
+    const L = (o) => o[lang];
+    const a = site.address;
+    return `${pageHead(lang, L(t.contactPage.title), L(t.contactPage.intro))}
+<section class="section" id="book">
+  <div class="wrap contact-grid">
+    <div class="card">
+      <h2>${L(t.contactPage.bookTitle)}</h2>
+      <ol class="steps">${t.contactPage.steps.map((s) => `<li>${L(s)}</li>`).join("")}</ol>
+      ${wechatBlock(lang)}
+      <ul class="contact-list">
+        <li>${icon("phone")}<div><span class="label">${L(t.contactPage.phone)}</span><a href="tel:${site.phoneTel}">${site.phoneDisplay}</a></div></li>
+        <li>${icon("mail")}<div><span class="label">${L(t.contactPage.email)}</span><a href="mailto:${site.email}">${site.email}</a></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>${L(t.contactPage.hoursTitle)}</h2>
+      ${hoursList(lang)}
+      ${openStatus(lang)}
+      <h2 class="mt">${L(t.contactPage.addressTitle)}</h2>
+      <p class="address">${icon("pin")}<span>${a.street}<br>${a.city}, ${a.region} ${a.postal}</span></p>
+      <a class="btn btn-ghost" href="${site.mapsLink}" target="_blank" rel="noopener">${L(t.contactPage.directions)}</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="map"><iframe title="Map" src="${site.mapsEmbed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>`;
+  },
+};
+
+// ---------------------------------------------------------------- write
+function write(rel, content) {
+  const file = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, content);
+}
+
+function redirectPage(to) {
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Amy's Beauty Spa</title><meta name="robots" content="noindex"><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)}+location.hash)</script></head><body><a href="${to}">Amy's Beauty Spa</a></body></html>`;
+}
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.cpSync(STATIC, OUT, { recursive: true });
+
+for (const { code } of langs) {
+  for (const page of PAGES) write(`${code}/${slug(page)}index.html`, layout(code, page, render[page](code)));
+  // Old site URL: /xx/people → About
+  write(`${code}/people/index.html`, redirectPage(pageUrl(code, "about")));
+}
+
+// Root: pick a language from the browser, default English.
+write(
+  "index.html",
+  `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Amy's Beauty Spa | Burnaby, BC</title>
+<meta name="description" content="${esc(t.meta.home.desc.en)}">
+<link rel="canonical" href="${site.domain}/en/">
+${langs.map((x) => `<link rel="alternate" hreflang="${x.htmlLang}" href="${site.domain}/${x.code}/">`).join("")}
+<link rel="icon" href="${u("favicon.ico")}">
+<script>
+(function(){var l=(navigator.languages&&navigator.languages[0]||navigator.language||"en").toLowerCase(),c="en";
+if(l.indexOf("zh")===0){c=/hk|mo/.test(l)?"hk":/tw|hant/.test(l)?"tc":"sc";}
+location.replace(${JSON.stringify(BASE)}+c+"/");})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=${u("en/")}"></noscript>
+</head><body><a href="${u("en/")}">Amy's Beauty Spa</a></body></html>`
+);
+
+// 404
+write(
+  "404.html",
+  layout("en", "home", `<section class="page-head"><div class="wrap narrow"><h1>${t.notFound.title.en} · ${t.notFound.title.sc}</h1><p class="btn-row center">${langs.map((l) => `<a class="btn btn-ghost" href="${pageUrl(l.code, "home")}">${l.label}</a>`).join("")}</p></div></section>`)
+    .replace(/<link rel="canonical"[^>]*>/, "")
+);
+
+// sitemap + robots
+const urls = langs.flatMap((l) => PAGES.map((p) => `${site.domain}/${l.code}/${slug(p)}`));
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((x) => `  <url><loc>${x}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
+
+const count = langs.length * PAGES.length;
+console.log(`Built ${count} pages (+ redirects, 404, sitemap) into dist/ with base "${BASE}"`);
