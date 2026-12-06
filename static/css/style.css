@@ -363,3 +363,13 @@ h1, h2, h3, .art-num, .years { font-variant-numeric: lining-nums; }
   .js .reveal { opacity: 1; transform: none; }
   .tcard-media::after { display: none; }
 }
+
+/* fixes: about logo aspect, "11+" on one line, category tabs on small screens */
+.about-mark img { height: auto; }
+.years { display: flex; align-items: center; justify-content: center; white-space: nowrap; line-height: 1; }
+.years sup { line-height: 1; margin-left: 1px; position: relative; top: -.55em; font-size: .55em; }
+.tabs .wrap { justify-content: safe center; flex-wrap: wrap; }
+@media (max-width: 560px) {
+  .tabs .wrap { gap: 4px; padding-left: 12px; padding-right: 12px; }
+  .tabs a { padding: 7px 11px; font-size: .84rem; }
+}
