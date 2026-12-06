@@ -160,6 +160,7 @@ function layout(lang, page, body) {
 <html lang="${l.htmlLang}" data-lang="${lang}">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add("js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
@@ -250,6 +251,7 @@ const render = {
     </div>
     <div class="hero-mark" aria-hidden="true">
       <div class="ring"></div>
+      <div class="orbit"><i></i></div>
       <img src="${u("img/logo.png")}" alt="" width="320" height="320">
     </div>
   </div>

@@ -270,3 +270,96 @@ h1, h2, h3, .art-num, .years { font-variant-numeric: lining-nums; }
 /* weixin:// only works on phones with WeChat installed */
 @media (hover: hover) and (pointer: fine) { .btn-wechat { display: none; } }
 @media (max-width: 480px) { .wechat { flex-direction: column; align-items: flex-start; } .qr { width: 150px; height: 150px; } }
+
+/* ================================================================ motion
+   Quiet, slow and gold: effects support the content, never compete with it.
+   Everything here is switched off for prefers-reduced-motion (end of file). */
+:root { --ease: cubic-bezier(.22,.61,.36,1); }
+
+/* Scroll reveal (only when JS runs, so content is never hidden without it) */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* Hero: staggered entrance + slowly turning rings */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero-copy > * { animation: rise 1s var(--ease) both; }
+.hero-copy > :nth-child(2) { animation-delay: .1s; } .hero-copy > :nth-child(3) { animation-delay: .2s; }
+.hero-copy > :nth-child(4) { animation-delay: .3s; } .hero-copy > :nth-child(5) { animation-delay: .4s; }
+.hero-mark { animation: rise 1.2s .15s var(--ease) both; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-mark .ring::after { border-style: dashed; border-color: rgba(179,154,112,.4); animation: spin 90s linear infinite; }
+.orbit { position: absolute; inset: -14px; border-radius: 50%; animation: spin 24s linear infinite; pointer-events: none; }
+.orbit i { position: absolute; top: 50%; left: -4px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 6px rgba(179,154,112,.15), 0 0 18px 4px rgba(179,154,112,.35); }
+@keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+.hero-mark img { animation: breathe 7s ease-in-out infinite; }
+
+/* Treatment cards: lift, slow image zoom, gold light sweep, cursor spotlight */
+.tcard { position: relative; transition: transform .6s var(--ease), box-shadow .6s var(--ease), border-color .6s; }
+.tcard:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -12px rgba(51,48,44,.18); border-color: var(--champagne); }
+.tcard-media { position: relative; }
+.tcard-media img { transition: transform 1.4s var(--ease), filter 1.4s var(--ease); }
+.tcard:hover .tcard-media img { transform: scale(1.07); filter: saturate(1.06) brightness(1.03); }
+.tcard-media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,246,228,.45) 50%, transparent 65%);
+  transform: translateX(-120%); }
+.tcard:hover .tcard-media::after { transform: translateX(120%); transition: transform 1.1s var(--ease); }
+.tcard::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(216,199,178,.22), transparent 45%); }
+.tcard:hover::before { opacity: 1; }
+.tcard h3 { transition: color .4s; }
+.tcard:hover h3 { color: var(--gold-ink); }
+.tcard-tag { transition: letter-spacing .6s var(--ease); }
+.tcard:hover .tcard-tag { letter-spacing: .22em; }
+
+/* Buttons: soft shimmer */
+.btn { position: relative; overflow: hidden; isolation: isolate; transition: background .35s, color .35s, border-color .35s, transform .35s var(--ease), box-shadow .35s; }
+.btn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%); transform: translateX(-110%); }
+.btn:hover::after { transform: translateX(110%); transition: transform .9s var(--ease); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(51,48,44,.45); }
+.btn:active { transform: translateY(0); }
+
+/* Links with arrows: arrow glides; underline fills in gold */
+.link { background: linear-gradient(var(--gold-ink), var(--gold-ink)) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease), border-color .3s; }
+.link:hover { background-size: 100% 1px; }
+.link .icon, .btn .icon { transition: transform .4s var(--ease); }
+.link:hover .icon, .btn:hover .icon { transform: translateX(4px); }
+
+/* Nav: underline grows from the centre */
+@media (min-width: 981px) {
+  .nav a:not(.btn)::after { content: ""; position: absolute; left: 50%; right: 50%; bottom: -2px; height: 1px; background: var(--gold); transition: left .4s var(--ease), right .4s var(--ease); }
+  .nav a:not(.btn):hover::after, .nav a[aria-current="page"]::after { left: 0; right: 0; }
+}
+
+/* Header gains depth once the page scrolls */
+.site-header { transition: box-shadow .4s, background .4s; }
+.site-header.scrolled { box-shadow: 0 8px 30px -18px rgba(51,48,44,.35); background: rgba(247,244,238,.97); }
+
+/* Why-choose-us icons: halo on hover */
+.why-item .icon-lg { transition: transform .6s var(--ease), color .4s; }
+.why-item { position: relative; }
+.why-item::before { content: ""; position: absolute; left: 50%; top: -10px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%;
+  border: 1px solid var(--champagne); transform: scale(.6); opacity: 0; transition: transform .7s var(--ease), opacity .7s; }
+.why-item:hover::before { transform: scale(1); opacity: 1; }
+.why-item:hover .icon-lg { transform: translateY(-3px) rotate(-6deg); color: var(--gold-ink); }
+
+/* Category tabs and language menu */
+.tabs a { transition: background .3s, border-color .3s, color .3s; }
+.lang-menu { transform-origin: top right; animation: pop .25s var(--ease); }
+@keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+
+/* Years badge gently floats */
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.years { animation: float 6s ease-in-out infinite; box-shadow: 0 14px 30px -12px rgba(51,48,44,.5); }
+
+/* Touch screens: no hover, so keep cards still (tap goes straight through) */
+@media (hover: none) {
+  .tcard:hover { transform: none; box-shadow: none; }
+  .tcard:hover .tcard-media img { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .tcard-media::after { display: none; }
+}

@@ -77,3 +77,40 @@ document.querySelectorAll("a.btn-wechat[data-copy]").forEach(function (a) {
     else go();
   });
 });
+
+// Motion: scroll reveal, card spotlight, header shadow
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  document.querySelectorAll(".tcard").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  if (reduce || !("IntersectionObserver" in window)) return;
+  var targets = document.querySelectorAll(
+    ".section-head, .tcard, .why-item, .story > *, .about-text > *, .about-mark, .card, .cta-grid > *, .promo, .empty, .note, .map"
+  );
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  targets.forEach(function (el) {
+    // stagger siblings in the same grid
+    var sibs = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+    el.style.setProperty("--d", Math.min(sibs, 5) * 0.08 + "s");
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+})();
