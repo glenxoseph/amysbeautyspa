@@ -272,7 +272,10 @@ const render = {
     <div class="hero-mark" aria-hidden="true">
       <div class="ring"></div>
       <div class="orbit"><i></i></div>
-      <img src="${u("img/logo.png")}" alt="" width="320" height="320">
+      <div class="coin-wrap"><div class="coin">
+        <span class="coin-front"></span>
+        <img class="coin-back" src="${u("img/logo.png")}" alt="" width="320" height="320">
+      </div></div>
     </div>
   </div>
 </section>

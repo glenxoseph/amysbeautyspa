@@ -453,3 +453,17 @@ h1, h2, h3, .lead, .section-head p, .cta-band p, .empty p, .scard-body p, .why-i
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
+
+/* Hero logo: a coin that springs in and flips (with overshoot) to reveal the logo, after the
+   original site's intro. Without JS or with reduced motion it simply shows the logo. */
+.hero-mark { animation: none; }
+.hero-mark > img { display: none; }
+.coin-wrap { position: relative; width: 62%; aspect-ratio: 1; perspective: 1100px; animation: breathe 7s ease-in-out 3s infinite; }
+.coin { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(180deg); cursor: pointer; }
+.coin-front, .coin-back { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.coin-front { background: radial-gradient(circle at 35% 30%, #B7D6BF, #88B698 60%, #6FA181); box-shadow: inset 0 0 0 6px rgba(255,255,255,.35), 0 18px 40px -18px rgba(51,48,44,.35); }
+.coin-back { transform: rotateY(180deg); animation: none; box-shadow: 0 18px 40px -20px rgba(51,48,44,.3); }
+.js .hero-mark:not(.ready) { opacity: 0; animation: hero-fallback 0s 2.5s forwards; }
+@keyframes hero-fallback { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .js .hero-mark:not(.ready) { opacity: 1; } }
+.hero-mark .coin-back { position: absolute; width: 100%; height: 100%; animation: none; }

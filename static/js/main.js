@@ -184,3 +184,39 @@ document.querySelectorAll("a.btn-wechat[data-copy]").forEach(function (a) {
   else start();
   document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
 })();
+
+// Hero logo intro: damped-spring pop, then a coin flip that overshoots and settles (after the
+// original site's canvas intro). Click the logo to spin it again.
+(function () {
+  var mark = document.querySelector(".hero-mark"), coin = mark && mark.querySelector(".coin");
+  if (!coin) return;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !coin.animate) { mark.classList.add("ready"); return; }
+
+  // Underdamped spring from 0 to 1: zeta = damping ratio, f = frequency in Hz.
+  function spring(zeta, f) {
+    var w = 2 * Math.PI * f, wd = w * Math.sqrt(1 - zeta * zeta);
+    return function (t) { return 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + (zeta * w / wd) * Math.sin(wd * t)); };
+  }
+  function frames(fn, dur, make) {
+    var out = [], n = 60;
+    for (var i = 0; i <= n; i++) out.push(make(i === n ? 1 : fn((i / n) * dur)));
+    return out;
+  }
+
+  mark.classList.add("ready");
+  var pop = spring(0.42, 1.3);
+  mark.animate(frames(pop, 1.4, function (x) { return { transform: "scale(" + (0.2 + 0.8 * x).toFixed(4) + ")", opacity: Math.min(1, x * 3).toFixed(3) }; }),
+    { duration: 1400, easing: "linear", fill: "backwards" });
+
+  var flip = spring(0.28, 1.05);
+  var angle = 180, busy = false;
+  function spin(from, to, delay, done) {
+    busy = true;
+    var a = coin.animate(frames(flip, 2.1, function (x) { return { transform: "rotateY(" + (from + (to - from) * x).toFixed(2) + "deg)" }; }),
+      { duration: 2100, delay: delay, easing: "linear", fill: "backwards" });
+    a.onfinish = function () { busy = false; if (done) done(); };
+  }
+  spin(0, 180, 450);
+  coin.addEventListener("click", function () { if (!busy) spin(angle, angle + 360, 0); });
+})();
