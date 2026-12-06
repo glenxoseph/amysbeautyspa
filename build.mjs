@@ -26,6 +26,13 @@ const u = (p = "") => {
 };
 const pageUrl = (lang, page) => u(`${lang}/${slug(page)}`);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// Short display text (intros, CTAs): every sentence starts on its own line.
+// Sentences split at . ! ? and 。！？; a "\n" in the text forces an extra break (used to
+// mirror the English break in Chinese text that is one long sentence).
+const lines = (s) =>
+  String(s).split("\n")
+    .flatMap((part) => part.split(/(?<=[.!?])\s+(?=[A-Z"“])|(?<=[。！？])(?=\S)/))
+    .map((x) => `<span class="ln">${esc(x.trim())}</span>`).join("");
 const exists = (rel) => fs.existsSync(path.join(STATIC, rel));
 const today = new Date().toISOString().slice(0, 10);
 
@@ -127,7 +134,6 @@ function footer(lang) {
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <p>${L(t.footer.disclaimer)}</p>
     <p>© ${new Date().getFullYear()} Amy's Beauty Spa. ${L(t.footer.rights)}</p>
   </div>
 </footer>`;
@@ -224,7 +230,7 @@ function stackCard(lang, tr, i) {
 }
 
 function pageHead(lang, title, intro) {
-  return `<section class="page-head"><div class="wrap narrow"><h1>${esc(title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ""}</div></section>`;
+  return `<section class="page-head"><div class="wrap narrow"><h1>${esc(title)}</h1>${intro ? `<p class="lead">${lines(intro)}</p>` : ""}</div></section>`;
 }
 
 function ctaBand(lang) {
@@ -233,7 +239,7 @@ function ctaBand(lang) {
   <div class="wrap cta-grid">
     <div>
       <h2>${L(t.cta.title)}</h2>
-      <p>${L(t.cta.text)}</p>
+      <p>${lines(L(t.cta.text))}</p>
       <div class="btn-row">
         <a class="btn" href="${pageUrl(lang, "contact")}#book">${L(t.nav.book)}</a>
         <a class="btn btn-ghost" href="tel:${site.phoneTel}">${icon("phone")} ${site.phoneDisplay}</a>
@@ -365,7 +371,7 @@ ${ctaBand(lang)}`;
   <div class="wrap">
     ${list}
     <div class="empty${live.length ? " empty-after" : ""}">
-      <p>${L(t.promotionsPage.empty)}</p>
+      <p>${lines(L(t.promotionsPage.empty))}</p>
       ${wechatBlock(lang)}
     </div>
   </div>
@@ -378,7 +384,7 @@ ${ctaBand(lang)}`;
       ? `<div class="gallery-grid">${gallery
           .map((g) => `<figure><img src="${u(g.image)}" alt="${esc(L(g.caption))}" loading="lazy"><figcaption>${esc(L(g.caption))}</figcaption></figure>`)
           .join("")}</div><p class="note">${L(t.galleryPage.note)}</p>`
-      : `<div class="empty"><p>${L(t.galleryPage.empty)}</p><a class="btn" href="${pageUrl(lang, "contact")}#book">${L(t.nav.book)}</a></div>`;
+      : `<div class="empty"><p>${lines(L(t.galleryPage.empty))}</p><a class="btn" href="${pageUrl(lang, "contact")}#book">${L(t.nav.book)}</a></div>`;
     return `${pageHead(lang, L(t.galleryPage.title), L(t.galleryPage.intro))}
 <section class="section"><div class="wrap">${body}</div></section>`;
   },

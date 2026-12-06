@@ -102,7 +102,7 @@ export const t = {
 
   cta: {
     title: { en: "Your Beauty Journey Starts Here", sc: "您的美丽旅程，从这里开始", hk: "您的美麗旅程，從這裡開始", tc: "您的美麗旅程，從這裡開始" },
-    text: { en: "Message us on WeChat or call to book a consultation. We'll recommend a plan that suits your skin.", sc: "添加微信或致电预约咨询，我们将为您推荐最适合的护理方案。", hk: "加微信或致電預約諮詢，我們會為您推薦最適合的護理方案。", tc: "加微信或來電預約諮詢，我們將為您推薦最適合的護理方案。" },
+    text: { en: "Message us on WeChat or call to book a consultation. We'll recommend a plan that suits your skin.", sc: "添加微信或致电预约咨询，\n我们将为您推荐最适合的护理方案。", hk: "加微信或致電預約諮詢，\n我們會為您推薦最適合的護理方案。", tc: "加微信或來電預約諮詢，\n我們將為您推薦最適合的護理方案。" },
     contact: { en: "Contact Us", sc: "联系我们", hk: "聯絡我們", tc: "聯絡我們" },
   },
 
@@ -124,7 +124,7 @@ export const t = {
   promotionsPage: {
     title: { en: "Promotions", sc: "最新优惠", hk: "最新優惠", tc: "最新優惠" },
     intro: { en: "Seasonal specials and new-client packages.", sc: "季节限定优惠与新客体验套餐。", hk: "季節限定優惠與新客體驗套餐。", tc: "季節限定優惠與新客體驗方案。" },
-    empty: { en: "Our latest seasonal offers and new-client packages are shared on WeChat first. Add us on WeChat to receive them.", sc: "最新的季节优惠和新客体验套餐会第一时间在微信发布，欢迎添加微信获取。", hk: "最新的季節優惠及新客體驗套餐會第一時間在微信發佈，歡迎加微信獲取。", tc: "最新的季節優惠與新客體驗方案會第一時間在微信發布，歡迎加微信取得。" },
+    empty: { en: "Our latest seasonal offers and new-client packages are shared on WeChat first. Add us on WeChat to receive them.", sc: "最新的季节优惠和新客体验套餐会第一时间在微信发布，\n欢迎添加微信获取。", hk: "最新的季節優惠及新客體驗套餐會第一時間在微信發佈，\n歡迎加微信獲取。", tc: "最新的季節優惠與新客體驗方案會第一時間在微信發布，\n歡迎加微信取得。" },
     until: { en: "Valid until", sc: "有效期至", hk: "有效期至", tc: "有效期限至" },
   },
 
@@ -175,7 +175,6 @@ export const t = {
   },
 
   footer: {
-    disclaimer: { en: "A consultation is required before treatment. Individual results vary.", sc: "所有护理项目均需先行咨询评估，效果因人而异。", hk: "所有護理項目均需先行諮詢評估，效果因人而異。", tc: "所有療程皆需事先諮詢評估，效果因人而異。" },
     rights: { en: "All rights reserved.", sc: "版权所有。", hk: "版權所有。", tc: "版權所有。" },
   },
 

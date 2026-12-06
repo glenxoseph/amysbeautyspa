@@ -429,3 +429,8 @@ h1, h2, h3, .art-num, .years { font-variant-numeric: lining-nums; }
   .scard-in:hover { box-shadow: 0 34px 70px -28px rgba(51,48,44,.35); }
 }
 @media (max-width: 760px) { .scard-in { grid-template-columns: 1fr; min-height: 0; } }
+
+/* Each sentence of short display text on its own line; balanced wrapping avoids one-word/one-character last lines */
+.ln { display: block; }
+h1, h2, h3, .lead, .section-head p, .cta-band p, .empty p, .scard-body p, .why-item p { text-wrap: balance; }
+.about-text p, .story p, .tcard-body p { text-wrap: pretty; }
