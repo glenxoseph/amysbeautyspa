@@ -467,3 +467,8 @@ h1, h2, h3, .lead, .section-head p, .cta-band p, .empty p, .scard-body p, .why-i
 @keyframes hero-fallback { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .js .hero-mark:not(.ready) { opacity: 1; } }
 .hero-mark .coin-back { position: absolute; width: 100%; height: 100%; animation: none; }
+
+/* WeChat block: keep each line on one line so the font swap (system font → Jost) can't re-wrap it */
+.wechat p { text-wrap: wrap; }
+.wechat-label, .wechat-id { white-space: nowrap; }
+@media (max-width: 400px) { .wechat-label, .wechat-id { white-space: normal; } }
