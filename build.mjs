@@ -239,7 +239,7 @@ function treatmentCard(lang, tr, i) {
       <p class="tcard-tag">${esc(L(tr.tag))}</p>
       <h3>${esc(L(tr.name))}</h3>
       <p>${esc(L(tr.desc))}</p>
-      <a class="btn btn-sm" href="${pageUrl(lang, "book")}?for=${tr.id}" aria-label="${L(t.nav.book)}: ${esc(L(tr.name))}">${L(t.nav.book)}</a>
+      ${tr.noOnline ? `<p class="no-online">${L(t.nav.noOnline)}</p>` : `<a class="btn btn-sm" href="${pageUrl(lang, "book")}?for=${tr.id}" aria-label="${L(t.nav.book)}: ${esc(L(tr.name))}">${L(t.nav.book)}</a>`}
     </div>
   </article>`;
 }
@@ -490,7 +490,7 @@ ${ctaBand(lang)}`;
         <select id="f-treatment" name="treatment" aria-required="true" aria-describedby="err-treatment">
           <option value="">${L(b.choose)}</option>
           ${promos.length ? `<optgroup label="${L(t.nav.promotions)}">${promos.map((p) => `<option value="${p.id}" data-label="${esc(`${p.title.sc} ${p.price || ""}`.trim())}">${esc(L(p.title))}${p.price ? ` ${p.price}` : ""}${p.name ? ` · ${esc(L(p.name))}` : ""}</option>`).join("")}</optgroup>` : ""}
-          ${categories.map((c) => `<optgroup label="${esc(L(c.name))}">${treatments.filter((x) => x.cat === c.id).map((x) => `<option value="${x.id}" data-label="${esc(x.name.sc)}">${esc(L(x.name))}</option>`).join("")}</optgroup>`).join("")}
+          ${categories.map((c) => `<optgroup label="${esc(L(c.name))}">${treatments.filter((x) => x.cat === c.id && !x.noOnline).map((x) => `<option value="${x.id}" data-label="${esc(x.name.sc)}">${esc(L(x.name))}</option>`).join("")}</optgroup>`).join("")}
         </select>
         ${err("treatment")}
       </div>

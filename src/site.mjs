@@ -56,6 +56,7 @@ export const t = {
     gallery: { en: "Gallery", sc: "效果展示", hk: "效果展示", tc: "效果展示" },
     contact: { en: "Contact", sc: "联系我们", hk: "聯絡我們", tc: "聯絡我們" },
     book: { en: "Book Now", sc: "立即预约", hk: "立即預約", tc: "立即預約" },
+    noOnline: { en: "Online Booking Unavailable", sc: "暂不开放网络预约", hk: "暫不開放網上預約", tc: "暫不開放線上預約" },
     menu: { en: "Menu", sc: "菜单", hk: "選單", tc: "選單" },
     language: { en: "Language", sc: "语言", hk: "語言", tc: "語言" },
   },
@@ -227,6 +228,7 @@ export const categories = [
   { id: "body", name: { en: "Body & Wellness", sc: "身体护理", hk: "身體護理", tc: "身體護理" }, text: { en: "Relaxing body and wellness therapies for comfort and self-care.", sc: "舒缓身心的身体与养生护理。", hk: "舒緩身心的身體及養生護理。", tc: "舒緩身心的身體與養生護理。" } },
 ];
 
+// noOnline: true = no Book Now button and not in the booking form. Delete it to open online booking.
 export const treatments = [
   // ---- Advanced Aesthetics ----
   {
@@ -254,7 +256,7 @@ export const treatments = [
     desc: { en: "Advanced device-assisted skin hydration using the TEO system, designed to improve skin moisture, radiance and texture through a personalized treatment.", sc: "采用先进的泰奥水光仪器，结合个性化护理方案，改善肌肤干燥、暗沉及肤质问题，焕发水润光泽。", hk: "採用先進的泰奧水光儀器，配合個人化護理方案，改善肌膚乾燥、暗啞及膚質問題，煥發水潤光澤。", tc: "採用先進的泰奧水光儀器，搭配客製化護理方案，改善肌膚乾燥、暗沉與膚質問題，煥發水潤光澤。" },
   },
   {
-    id: "gold-rf", img: "img/treatments/gold-rf.jpg", cat: "aesthetics",
+    id: "gold-rf", img: "img/treatments/gold-rf.jpg", cat: "aesthetics", noOnline: true,
     name: { en: "Gold RF Microneedling", sc: "黄金微针", hk: "黃金微針", tc: "黃金微針" },
     tag: { en: "Texture · Pores · Firmness", sc: "细致毛孔 · 紧致肌肤", hk: "細緻毛孔 · 緊緻肌膚", tc: "細緻毛孔 · 緊緻肌膚" },
     desc: { en: "Combines microneedling with radiofrequency to help improve the appearance of skin texture, pores and firmness.", sc: "微针结合射频技术，改善肤质粗糙、毛孔粗大及肌肤松弛。", hk: "微針結合射頻技術，改善膚質粗糙、毛孔粗大及肌膚鬆弛。", tc: "微針結合射頻技術，改善膚質粗糙、毛孔粗大與肌膚鬆弛。" },
