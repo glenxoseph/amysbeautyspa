@@ -247,3 +247,66 @@
     });
   });
 })();
+
+// Booking form: posts the request to the SMS sender (worker/), which texts it to the shop's phone.
+(function () {
+  var form = document.querySelector(".book-form"), done = document.querySelector(".book-done");
+  if (!form || !done) return;
+  var ui = JSON.parse(form.dataset.ui), el = form.elements;
+  var btn = form.querySelector("button[type=submit]"), btnText = btn.textContent;
+  btn.disabled = false;
+
+  // /book/?for=<id> preselects a promotion or treatment
+  var want = new URLSearchParams(location.search).get("for");
+  if (want && Array.prototype.some.call(el.treatment.options, function (o) { return o.value === want; })) el.treatment.value = want;
+
+  function checked(name) {
+    return Array.prototype.map.call(form.querySelectorAll("input[name=" + name + "]:checked"), function (i) { return i.value; });
+  }
+  function val(name) { return el[name].value.trim(); }
+  function validate() {
+    var e = {}, phone = val("phone"), digits = phone.replace(/\D/g, "").length;
+    if (!val("first")) e.first = ui.required;
+    if (!val("last")) e.last = ui.required;
+    if (!phone) e.phone = ui.required;
+    else if (digits < 7 || digits > 15) e.phone = ui.badPhone;
+    if (!val("treatment")) e.treatment = ui.required;
+    if (!checked("days").length) e.days = ui.pick;
+    if (!checked("times").length) e.times = ui.pick;
+    ["first", "last", "phone", "treatment", "days", "times"].forEach(function (k) {
+      var p = document.getElementById("err-" + k), f = document.getElementById("f-" + k);
+      p.textContent = e[k] || ""; p.hidden = !e[k];
+      if (f) f.setAttribute("aria-invalid", String(!!e[k]));
+    });
+    return e;
+  }
+  var tried = false;
+  form.addEventListener("input", function () { if (tried) validate(); });
+
+  function show(title, text) {
+    done.textContent = "";
+    var h = document.createElement("h2"), p = document.createElement("p");
+    h.textContent = title; p.textContent = text.replace("{phone}", form.dataset.phoneDisplay);
+    done.appendChild(h); done.appendChild(p);
+    done.hidden = false;
+    done.focus({ preventScroll: true });
+    done.scrollIntoView({ block: "center" });
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (btn.disabled) return;
+    tried = true;
+    var bad = Object.keys(validate())[0];
+    if (bad) { (document.getElementById("f-" + bad) || form.querySelector("input[name=" + bad + "]")).focus(); return; }
+    var d = {
+      first: val("first"), last: val("last"), phone: val("phone"),
+      treatment: el.treatment.selectedOptions[0].dataset.label, days: checked("days"), times: checked("times"),
+      message: val("message"), website: el.website.value
+    };
+    btn.disabled = true; btn.textContent = ui.sending; done.hidden = true;
+    var send = form.dataset.endpoint ? fetch(form.dataset.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) }) : Promise.reject(new Error("bookingEndpoint is not set"));
+    send.then(function (r) { if (!r.ok) throw new Error(r.status); form.hidden = true; show(ui.sentTitle, ui.sentText); })
+      .catch(function () { show(ui.failTitle, ui.failText); })
+      .then(function () { btn.disabled = false; btn.textContent = btnText; });
+  });
+})();

@@ -4,11 +4,13 @@
 export const site = {
   domain: "https://amysbeautyspa.com",
   name: "Amy's Beauty Spa",
-  // TODO(confirm): old site displayed (604) 616-8672 but dialed +1 604 616 8472.
+  // Shown as "text us" (sms:) links everywhere, never as a call link. Booking requests go here too.
   phoneDisplay: "(604) 616-8672",
   phoneTel: "+16046168672",
-  email: "amysbeautyspa@gmail.com",
-  // Booking is by WeChat: the QR is the owner's WeChat contact card (u.wechat.com link).
+  // Address of the SMS sender (worker/, see README). The booking form posts here and the sender
+  // texts the shop. Required: without it the form can only show an error.
+  bookingEndpoint: "https://amysbeautyspa-booking.amysbeautyspaamysbeautyspaamysbeautyspa.workers.dev",
+  // The QR is the owner's WeChat contact card (u.wechat.com link).
   // Drop the QR image at static/img/wechat-qr.png (square, ~600px). Shown when present.
   wechatQr: "img/wechat-qr.png",
   address: {
@@ -61,12 +63,13 @@ export const t = {
   meta: {
     home: {
       title: { en: "Amy's Beauty Spa | Advanced Aesthetics & Skincare in Burnaby", sc: "Amy's Beauty Spa | 本拿比科技美容与专业护肤", hk: "Amy's Beauty Spa | 本拿比科技美容與專業護膚", tc: "Amy's Beauty Spa | 本拿比科技美容與專業護膚" },
-      desc: { en: "Over 11 years of beauty and skincare in Burnaby, BC. Thermage FLX, HydraFacial, IPL, TEO skin hydration, facials and body treatments. Book by WeChat or phone.", sc: "扎根本拿比十一年以上的美容护肤中心。提供热玛吉、海菲秀、光子嫩肤、泰奥水光、面部及身体护理。欢迎微信或电话预约。", hk: "扎根本拿比十一年以上的美容護膚中心。提供熱瑪吉、水飛梭、光子嫩膚、泰奧水光、面部及身體護理。歡迎微信或電話預約。", tc: "深耕本拿比十一年以上的美容護膚中心。提供鳳凰電波、海菲秀、脈衝光、泰奧水光、臉部及身體護理。歡迎微信或電話預約。" },
+      desc: { en: "Over 11 years of beauty and skincare in Burnaby, BC. Thermage FLX, HydraFacial, IPL, TEO skin hydration, facials and body treatments. Book online, by WeChat or by text message.", sc: "扎根本拿比十一年以上的美容护肤中心。提供热玛吉、海菲秀、光子嫩肤、泰奥水光、面部及身体护理。欢迎在线、微信或短信预约。", hk: "扎根本拿比十一年以上的美容護膚中心。提供熱瑪吉、水飛梭、光子嫩膚、泰奧水光、面部及身體護理。歡迎網上、微信或短訊預約。", tc: "深耕本拿比十一年以上的美容護膚中心。提供鳳凰電波、海菲秀、脈衝光、泰奧水光、臉部及身體護理。歡迎線上、微信或簡訊預約。" },
     },
     treatments: { title: { en: "Treatments", sc: "服务项目", hk: "服務項目", tc: "服務項目" } },
     about: { title: { en: "About Us", sc: "关于我们", hk: "關於我們", tc: "關於我們" } },
     promotions: { title: { en: "Promotions", sc: "最新优惠", hk: "最新優惠", tc: "最新優惠" } },
     gallery: { title: { en: "Gallery", sc: "效果展示", hk: "效果展示", tc: "效果展示" } },
+    book: { title: { en: "Book an Appointment", sc: "在线预约", hk: "網上預約", tc: "線上預約" } },
     contact: { title: { en: "Contact & Booking", sc: "联系与预约", hk: "聯絡與預約", tc: "聯絡與預約" } },
   },
 
@@ -103,14 +106,14 @@ export const t = {
 
   cta: {
     title: { en: "Your Beauty Journey Starts Here", sc: "您的美丽旅程，从这里开始", hk: "您的美麗旅程，從這裡開始", tc: "您的美麗旅程，從這裡開始" },
-    text: { en: "Message us on WeChat or call to book a consultation. We'll recommend a plan that suits your skin.", sc: "添加微信或致电预约咨询，\n我们将为您推荐最适合的护理方案。", hk: "加微信或致電預約諮詢，\n我們會為您推薦最適合的護理方案。", tc: "加微信或來電預約諮詢，\n我們將為您推薦最適合的護理方案。" },
+    text: { en: "Book online, or message us on WeChat or by text. We'll recommend a plan that suits your skin.", sc: "在线预约，或通过微信、短信联系我们，\n我们将为您推荐最适合的护理方案。", hk: "網上預約，或透過微信、短訊聯絡我們，\n我們會為您推薦最適合的護理方案。", tc: "線上預約，或透過微信、簡訊聯絡我們，\n我們將為您推薦最適合的護理方案。" },
     contact: { en: "Contact Us", sc: "联系我们", hk: "聯絡我們", tc: "聯絡我們" },
   },
 
   treatmentsPage: {
     title: { en: "Treatments", sc: "服务项目", hk: "服務項目", tc: "服務項目" },
     intro: { en: "From advanced aesthetic technology to classic facial and body care.", sc: "从科技医美到经典面部与身体护理。", hk: "由科技醫美到經典面部及身體護理。", tc: "從科技醫美到經典臉部與身體護理。" },
-    pricing: { en: "Pricing depends on your consultation and treatment plan — ask us on WeChat or by phone.", sc: "价格根据咨询结果和护理方案而定，欢迎微信或电话查询。", hk: "價錢按諮詢結果及護理方案而定，歡迎微信或電話查詢。", tc: "價格依諮詢結果與療程規劃而定，歡迎微信或電話洽詢。" },
+    pricing: { en: "Pricing depends on your consultation and treatment plan — ask us on WeChat or by text message.", sc: "价格根据咨询结果和护理方案而定，欢迎微信或短信查询。", hk: "價錢按諮詢結果及護理方案而定，歡迎微信或短訊查詢。", tc: "價格依諮詢結果與療程規劃而定，歡迎微信或簡訊洽詢。" },
   },
 
   aboutPage: {
@@ -138,22 +141,53 @@ export const t = {
 
   contactPage: {
     title: { en: "Contact & Booking", sc: "联系与预约", hk: "聯絡與預約", tc: "聯絡與預約" },
-    intro: { en: "We take bookings by WeChat and phone, so we can understand your needs and arrange the right practitioner and time for you.", sc: "我们通过微信和电话接受预约，以便了解您的需求，为您安排合适的美容师和时间。", hk: "我們透過微信及電話接受預約，以便了解您的需要，為您安排合適的美容師及時間。", tc: "我們透過微信與電話接受預約，以便了解您的需求，為您安排合適的美容師與時段。" },
+    intro: { en: "We take bookings online, by WeChat and by text message, so we can understand your needs and arrange the right practitioner and time for you.", sc: "我们接受在线、微信和短信预约，以便了解您的需求，为您安排合适的美容师和时间。", hk: "我們接受網上、微信及短訊預約，以便了解您的需要，為您安排合適的美容師及時間。", tc: "我們接受線上、微信與簡訊預約，以便了解您的需求，為您安排合適的美容師與時段。" },
     bookTitle: { en: "How to Book", sc: "预约方式", hk: "預約方式", tc: "預約方式" },
     wechat: { en: "WeChat", sc: "微信", hk: "微信", tc: "微信" },
     wechatScan: { en: "Scan to add us on WeChat", sc: "扫码添加微信", hk: "掃碼加微信", tc: "掃碼加入微信" },
     qrEnlarge: { en: "View larger", sc: "查看大图", hk: "查看大圖", tc: "查看大圖" },
     close: { en: "Close", sc: "关闭", hk: "關閉", tc: "關閉" },
-    phone: { en: "Phone", sc: "电话", hk: "電話", tc: "電話" },
-    email: { en: "Email", sc: "邮箱", hk: "電郵", tc: "電子郵件" },
+    text: { en: "Text us", sc: "发短信", hk: "發短訊", tc: "傳簡訊" },
     hoursTitle: { en: "Opening Hours", sc: "营业时间", hk: "營業時間", tc: "營業時間" },
     addressTitle: { en: "Address", sc: "地址", hk: "地址", tc: "地址" },
     directions: { en: "Get directions", sc: "导航前往", hk: "路線導航", tc: "路線導航" },
     steps: [
-      { en: "Add us on WeChat or give us a call.", sc: "添加微信或致电我们。", hk: "加微信或致電我們。", tc: "加微信或來電。" },
+      { en: "Book online, add us on WeChat or send us a text message.", sc: "在线预约、添加微信或发短信给我们。", hk: "網上預約、加微信或發短訊給我們。", tc: "線上預約、加微信或傳簡訊給我們。" },
       { en: "Tell us the treatment you're interested in and your preferred time.", sc: "告诉我们您感兴趣的项目和方便的时间。", hk: "告訴我們您感興趣的項目及方便的時間。", tc: "告訴我們您有興趣的療程與方便的時段。" },
       { en: "We'll confirm your appointment and any preparation needed.", sc: "我们会为您确认预约及护理前注意事项。", hk: "我們會為您確認預約及護理前注意事項。", tc: "我們會為您確認預約與療程前注意事項。" },
     ],
+  },
+
+  bookPage: {
+    title: { en: "Book an Appointment", sc: "在线预约", hk: "網上預約", tc: "線上預約" },
+    intro: { en: "Tell us what you'd like and when you're free. We'll get back to you to confirm the time.", sc: "告诉我们您想做的项目和方便的时间，\n我们会联系您确认预约。", hk: "告訴我們您想做的項目及方便的時間，\n我們會聯絡您確認預約。", tc: "告訴我們您想做的療程與方便的時段，\n我們會聯絡您確認預約。" },
+    first: { en: "First name", sc: "名字", hk: "名字", tc: "名字" },
+    last: { en: "Last name", sc: "姓氏", hk: "姓氏", tc: "姓氏" },
+    phone: { en: "Phone", sc: "电话", hk: "電話", tc: "電話" },
+    treatment: { en: "Treatment", sc: "想做的项目", hk: "想做的項目", tc: "想做的療程" },
+    choose: { en: "Please choose", sc: "请选择", hk: "請選擇", tc: "請選擇" },
+    days: { en: "Which days are you free?", sc: "一周里哪天有空？", hk: "一星期裡哪天有空？", tc: "一週裡哪天有空？" },
+    daysHint: { en: "Choose all that suit you. We're closed on Thursdays.", sc: "可多选。周四休息。", hk: "可多選。星期四休息。", tc: "可複選。週四公休。" },
+    times: { en: "What time of day?", sc: "什么时段方便？", hk: "什麼時段方便？", tc: "什麼時段方便？" },
+    timeOptions: [
+      { hours: "10:00 – 12:00", name: { en: "Morning", sc: "上午", hk: "上午", tc: "上午" } },
+      { hours: "12:00 – 17:00", name: { en: "Afternoon", sc: "下午", hk: "下午", tc: "下午" } },
+      { hours: "17:00 – 20:00", name: { en: "Evening", sc: "晚上", hk: "晚上", tc: "晚上" } },
+    ],
+    message: { en: "Anything else you'd like to tell us? (optional)", sc: "还有什么想告诉我们的？（选填）", hk: "還有什麼想告訴我們？（選填）", tc: "還有什麼想告訴我們的？（選填）" },
+    submit: { en: "Submit", sc: "提交预约", hk: "提交預約", tc: "送出預約" },
+    noscript: { en: "This form needs JavaScript. Please text us instead:", sc: "此表单需要启用 JavaScript，您也可以直接发短信给我们：", hk: "此表格需要啟用 JavaScript，您也可以直接發短訊給我們：", tc: "此表單需要啟用 JavaScript，您也可以直接傳簡訊給我們：" },
+    // Used by static/js/main.js
+    ui: {
+      required: { en: "Please fill this in.", sc: "请填写此项。", hk: "請填寫此項。", tc: "請填寫此欄。" },
+      pick: { en: "Please choose at least one.", sc: "请至少选择一项。", hk: "請至少選擇一項。", tc: "請至少選擇一項。" },
+      badPhone: { en: "Please check the phone number.", sc: "请检查电话号码。", hk: "請檢查電話號碼。", tc: "請檢查電話號碼。" },
+      sending: { en: "Sending…", sc: "正在发送…", hk: "正在傳送…", tc: "正在傳送…" },
+      sentTitle: { en: "Thank you! We've received your request.", sc: "谢谢！我们已收到您的预约请求。", hk: "多謝！我們已收到您的預約請求。", tc: "謝謝！我們已收到您的預約需求。" },
+      sentText: { en: "We'll contact you to confirm the time.", sc: "我们会联系您确认时间。", hk: "我們會聯絡您確認時間。", tc: "我們會聯絡您確認時間。" },
+      failTitle: { en: "Your request wasn't sent", sc: "预约没有发送成功", hk: "預約未能傳送", tc: "預約未能送出" },
+      failText: { en: "Please try again in a moment, or text us at {phone}. What you entered is still in the form.", sc: "请稍后再试，或发短信到 {phone} 联系我们。您填写的内容还在表单里。", hk: "請稍後再試，或發短訊至 {phone} 聯絡我們。您填寫的內容仍在表格內。", tc: "請稍後再試，或傳簡訊至 {phone} 聯絡我們。您填寫的內容仍在表單中。" },
+    },
   },
 
   days: {
@@ -304,12 +338,24 @@ export const treatments = [
 ];
 
 // ============================================================
-//  Promotions. Expired entries are hidden automatically (build + browser).
-//  Example:
+//  Promotions. With an `until` date, an entry is hidden automatically once it has passed
+//  (build + browser). Live entries with an `id` can also be chosen in the booking form.
+//  Text offer: see below. Poster:
 //  { image: "img/promotions/2027-02-valentines.jpg", until: "2027-02-28",
 //    title: { en: "Valentine's Specials", sc: "情人节特惠", hk: "情人節特惠", tc: "情人節特惠" } },
 // ============================================================
-export const promotions = [];
+export const promotions = [
+  {
+    id: "new-client-108",
+    price: "$108",
+    title: { en: "New Client Special", sc: "新客专享", hk: "新客專享", tc: "新客專享" },
+    only: { en: "Only", sc: "仅需", hk: "只需", tc: "只要" },
+    name: { en: "Deep Cleansing, Hydrating & Antioxidant Facial", sc: "深层清洁补水抗氧化面部护理", hk: "深層清潔補水抗氧化面部護理", tc: "深層清潔保濕抗氧化臉部護理" },
+    detail: { en: "1 session · 120 minutes", sc: "1 次 · 120 分钟", hk: "1 次 · 120 分鐘", tc: "1 次 · 120 分鐘" },
+    gift: { en: "Free 25-minute back massage", sc: "免费赠送 25 分钟背部按摩", hk: "免費送 25 分鐘背部按摩", tc: "免費贈送 25 分鐘背部按摩" },
+    text: { en: "Pamper yourself with a refreshing facial and a relaxing back massage!", sc: "焕肤护理加上舒缓的背部按摩，好好宠爱自己！", hk: "煥膚護理加上舒緩的背部按摩，好好寵愛自己！", tc: "煥膚護理加上舒緩的背部按摩，好好寵愛自己！" },
+  },
+];
 
 // ============================================================
 //  Gallery. Photos go in static/img/gallery/. Only use client-authorized photos.

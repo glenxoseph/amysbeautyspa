@@ -491,3 +491,48 @@ h1, h2, h3, .lead, .section-head p, .cta-band p, .empty p, .scard-body p, .why-i
 .qr-dialog[open]::backdrop { animation: qr-fade .3s ease; }
 @keyframes qr-in { from { opacity: 0; transform: scale(.85); } }
 @keyframes qr-fade { from { opacity: 0; } }
+
+/* Text promotion card */
+.offer { grid-column: 1 / -1; width: 100%; max-width: 640px; margin: 0 auto; padding: clamp(32px, 5vw, 56px) clamp(24px, 5vw, 56px); text-align: center; }
+.offer .eyebrow { margin: 0; }
+.offer-price { font: 500 clamp(3.4rem, 9vw, 5rem)/1.1 var(--serif); font-variant-numeric: lining-nums; color: var(--gold-ink); margin: .1em 0 .25em; }
+.offer-price span { font-size: .36em; color: var(--coffee-2); vertical-align: .55em; }
+.offer h2 { font-size: clamp(1.5rem, 3vw, 2rem); text-wrap: balance; }
+.offer-detail, .offer-gift { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 14px; }
+.offer-detail { color: var(--coffee-2); }
+.offer-gift { background: var(--ivory-2); border-radius: 10px; padding: 12px 16px; font-weight: 500; }
+.offer .icon { flex: none; color: var(--gold-ink); }
+.offer .btn { margin-top: 14px; }
+
+/* Booking form */
+.book-row { margin: 1.2em 0 1.6em; }
+.book-wrap { max-width: 768px; }
+.book-form { display: grid; gap: 28px; }
+.book-form[hidden], .book-done[hidden] { display: none; }
+.field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.field label:not(.chip), .field legend { display: block; padding: 0; margin-bottom: 8px; font-weight: 500; }
+.field .hint, .field legend.hint { font-size: .92rem; font-weight: inherit; color: var(--coffee-2); margin: 0 0 12px; }
+.req { color: var(--gold-ink); }
+.field input:not([type=checkbox]), .field select, .field textarea {
+  width: 100%; min-height: 50px; padding: 12px 14px; font: inherit; color: var(--coffee);
+  background-color: var(--ivory); border: 1px solid #9A8A70; border-radius: 10px;
+}
+.field select { appearance: none; padding-right: 40px; text-overflow: ellipsis; background-repeat: no-repeat; background-position: right 14px center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%237A6443' stroke-width='1.6'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E"); }
+.field textarea { resize: vertical; }
+.field [aria-invalid=true] { border-color: #A23B2E !important; }
+.err { color: #A23B2E; font-size: .9rem; margin: 6px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span { display: grid; place-items: center; min-width: 68px; min-height: 46px; padding: 8px 18px; border: 1px solid #9A8A70; border-radius: 10px; background: var(--ivory); line-height: 1.35; }
+.chip small { font-size: .8rem; opacity: .85; }
+.chip input:checked + span { background: var(--coffee); border-color: var(--coffee); color: var(--ivory); }
+.chip input:focus-visible + span { outline: 2px solid var(--gold-ink); outline-offset: 3px; }
+.book-form .btn { justify-self: start; }
+.book-form .btn:disabled { opacity: .6; cursor: default; }
+.hp { position: absolute; left: -9999px; }
+.book-done { margin-top: 24px; }
+.book-done:focus { outline: none; }
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } .book-form .btn { justify-self: stretch; text-align: center; justify-content: center; } }

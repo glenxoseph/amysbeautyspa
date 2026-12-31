@@ -1,0 +1,17 @@
+name = "amysbeautyspa-booking"
+main = "sms.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+SHOP_PHONE = "+16046168672"
+ALLOWED_ORIGINS = "https://amysbeautyspa.com,https://www.amysbeautyspa.com"
+
+# At most 5 requests a minute from one visitor
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Secret (npx wrangler secret put TEXTBELT_KEY): the Textbelt API key
