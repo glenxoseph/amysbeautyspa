@@ -266,14 +266,13 @@
   function val(name) { return el[name].value.trim(); }
   function validate() {
     var e = {}, phone = val("phone"), digits = phone.replace(/\D/g, "").length;
-    if (!val("first")) e.first = ui.required;
-    if (!val("last")) e.last = ui.required;
+    if (!val("name")) e.name = ui.required;
     if (!phone) e.phone = ui.required;
     else if (digits < 7 || digits > 15) e.phone = ui.badPhone;
     if (!val("treatment")) e.treatment = ui.required;
     if (!checked("days").length) e.days = ui.pick;
     if (!checked("times").length) e.times = ui.pick;
-    ["first", "last", "phone", "treatment", "days", "times"].forEach(function (k) {
+    ["name", "phone", "treatment", "days", "times"].forEach(function (k) {
       var p = document.getElementById("err-" + k), f = document.getElementById("f-" + k);
       p.textContent = e[k] || ""; p.hidden = !e[k];
       if (f) f.setAttribute("aria-invalid", String(!!e[k]));
@@ -299,7 +298,7 @@
     var bad = Object.keys(validate())[0];
     if (bad) { (document.getElementById("f-" + bad) || form.querySelector("input[name=" + bad + "]")).focus(); return; }
     var d = {
-      first: val("first"), last: val("last"), phone: val("phone"),
+      name: val("name"), phone: val("phone"),
       treatment: el.treatment.selectedOptions[0].dataset.label, days: checked("days"), times: checked("times"),
       message: val("message"), website: el.website.value
     };

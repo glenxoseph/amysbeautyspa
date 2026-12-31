@@ -522,6 +522,7 @@ h1, h2, h3, .lead, .section-head p, .cta-band p, .empty p, .scard-body p, .why-i
 .chip { position: relative; cursor: pointer; }
 .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .chip .btn { flex-direction: column; min-height: 44px; }
+.chip .btn::after { display: none; } /* no shine: it only showed on the dark, chosen state */
 .chip small { font-size: .78rem; letter-spacing: .04em; opacity: .85; }
 .chip input:checked + .btn { background: var(--coffee); border-color: var(--coffee); color: var(--ivory); }
 .chip input:focus-visible + .btn { outline: 2px solid var(--gold-ink); outline-offset: 3px; }

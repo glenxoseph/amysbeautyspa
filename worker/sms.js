@@ -3,12 +3,9 @@
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max);
 const pick = (v, allowed) => (Array.isArray(v) ? allowed.filter((x) => v.includes(x)) : []);
 
-const CJK = /^[\u3400-\u9fff·]+$/;
-
 // The shop reads these in Simplified Chinese. Name and note stay as the customer typed them.
 function compose(d) {
-  const name = CJK.test(d.first) && CJK.test(d.last) ? d.last + d.first : `${d.first} ${d.last}`;
-  return ["网站新预约", `姓名：${name}`, `电话：${d.phone}`, `项目：${d.treatment}`,
+  return ["网站新预约", `姓名：${d.name}`, `电话：${d.phone}`, `项目：${d.treatment}`,
     `日期：${d.days.join("、")}`, `时段：${d.times.join("、")}`, d.message && `留言：${d.message}`]
     .filter(Boolean).join("\n");
 }
@@ -40,12 +37,13 @@ export default {
     if (raw.website) return reply(200, true); // hidden field: only bots fill it in
 
     const d = {
-      first: clean(raw.first, 50), last: clean(raw.last, 50), phone: clean(raw.phone, 30),
+      // first + last: pages opened before the form had a single name field
+      name: clean(raw.name || `${raw.first ?? ""} ${raw.last ?? ""}`, 100), phone: clean(raw.phone, 30),
       treatment: clean(raw.treatment, 100), message: clean(raw.message, 500),
       days: pick(raw.days, ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]),
       times: pick(raw.times, ["上午", "下午", "晚上"]),
     };
-    if (!d.first || !d.last || !d.phone || !d.treatment || !d.days.length || !d.times.length) return reply(400);
+    if (!d.name || !d.phone || !d.treatment || !d.days.length || !d.times.length) return reply(400);
 
     try {
       let out = await send(env, compose(d));

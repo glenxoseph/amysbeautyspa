@@ -482,10 +482,9 @@ ${ctaBand(lang)}`;
     <noscript><p class="note">${L(b.noscript)} <a href="${smsHref}">${site.phoneDisplay}</a></p></noscript>
     <form class="card book-form" novalidate data-endpoint="${esc(site.bookingEndpoint)}" data-phone-display="${site.phoneDisplay}" data-ui="${esc(JSON.stringify(ui))}">
       <div class="field-row">
-        ${field("first", b.first, 'type="text" autocomplete="given-name" maxlength="50"', true)}
-        ${field("last", b.last, 'type="text" autocomplete="family-name" maxlength="50"', true)}
+        ${field("name", b.name, 'type="text" autocomplete="name" maxlength="100"', true)}
+        ${field("phone", b.phone, 'type="tel" autocomplete="tel" maxlength="30"', true)}
       </div>
-      ${field("phone", b.phone, 'type="tel" autocomplete="tel" maxlength="30"', true)}
       <div class="field">
         <label for="f-treatment">${L(b.treatment)} <span class="req" aria-hidden="true">*</span></label>
         <select id="f-treatment" name="treatment" aria-required="true" aria-describedby="err-treatment">

@@ -151,8 +151,7 @@ export const t = {
 
   bookPage: {
     title: { en: "Book an Appointment", sc: "在线预约", hk: "網上預約", tc: "線上預約" },
-    first: { en: "First name", sc: "名字", hk: "名字", tc: "名字" },
-    last: { en: "Last name", sc: "姓氏", hk: "姓氏", tc: "姓氏" },
+    name: { en: "Full name", sc: "姓名", hk: "姓名", tc: "姓名" },
     phone: { en: "Phone", sc: "电话", hk: "電話", tc: "電話" },
     treatment: { en: "Treatment", sc: "想做的项目", hk: "想做的項目", tc: "想做的療程" },
     choose: { en: "Please choose", sc: "请选择", hk: "請選擇", tc: "請選擇" },
