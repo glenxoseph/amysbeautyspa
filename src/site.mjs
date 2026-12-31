@@ -111,7 +111,6 @@ export const t = {
   treatmentsPage: {
     title: { en: "Treatments", sc: "服务项目", hk: "服務項目", tc: "服務項目" },
     intro: { en: "From advanced aesthetic technology to classic facial and body care.", sc: "从科技医美到经典面部与身体护理。", hk: "由科技醫美到經典面部及身體護理。", tc: "從科技醫美到經典臉部與身體護理。" },
-    pricing: { en: "Pricing depends on your consultation and treatment plan — ask us on WeChat or by text message.", sc: "价格根据咨询结果和护理方案而定，欢迎微信或短信查询。", hk: "價錢按諮詢結果及護理方案而定，歡迎微信或短訊查詢。", tc: "價格依諮詢結果與療程規劃而定，歡迎微信或簡訊洽詢。" },
   },
 
   aboutPage: {
@@ -151,6 +150,7 @@ export const t = {
 
   bookPage: {
     title: { en: "Book an Appointment", sc: "在线预约", hk: "網上預約", tc: "線上預約" },
+    formIntro: { en: "Fill in the form and we'll contact you to confirm your appointment.", sc: "填好后，我们会联系您确认预约。", hk: "填好後，我們會聯絡您確認預約。", tc: "填好後，我們會聯絡您確認預約。" },
     name: { en: "Full name", sc: "姓名", hk: "姓名", tc: "姓名" },
     phone: { en: "Phone", sc: "电话", hk: "電話", tc: "電話" },
     treatment: { en: "Treatment", sc: "想做的项目", hk: "想做的項目", tc: "想做的療程" },

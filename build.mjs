@@ -376,7 +376,6 @@ ${ctaBand(lang)}`;
     return `${pageHead(lang, L(t.treatmentsPage.title), L(t.treatmentsPage.intro))}
 <nav class="tabs" aria-label="${L(t.treatmentsPage.title)}"><div class="wrap">${tabs}</div></nav>
 ${cats}
-<div class="wrap narrow"><p class="note">${L(t.treatmentsPage.pricing)}</p></div>
 ${ctaBand(lang)}`;
   },
 
@@ -481,6 +480,7 @@ ${ctaBand(lang)}`;
     <div>
     <noscript><p class="note">${L(b.noscript)} <a href="${smsHref}">${site.phoneDisplay}</a></p></noscript>
     <form class="card book-form" novalidate data-endpoint="${esc(site.bookingEndpoint)}" data-phone-display="${site.phoneDisplay}" data-ui="${esc(JSON.stringify(ui))}">
+      <p class="form-intro">${L(b.formIntro)}</p>
       <div class="field-row">
         ${field("name", b.name, 'type="text" autocomplete="name" maxlength="100"', true)}
         ${field("phone", b.phone, 'type="tel" autocomplete="tel" maxlength="30"', true)}
