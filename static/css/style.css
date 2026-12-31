@@ -130,8 +130,9 @@ html:not([data-lang="en"]) .hero h1 span:last-child { font-style: normal; }
 .section-alt { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
 .section-head.left { text-align: left; margin-left: 0; }
-.page-head { padding: clamp(56px, 7vw, 96px) 0 clamp(24px, 3vw, 40px); text-align: center; }
-.page-head .lead { margin: 0 auto; }
+.page-head { padding: clamp(28px, 3.2vw, 44px) 0 clamp(8px, 1vw, 14px); text-align: center; }
+.page-head h1 { margin-bottom: 0; }
+.page-head .lead { margin: .5em auto 0; }
 .note { font-size: .92rem; color: var(--coffee-2); text-align: center; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 8px; }
 
 /* ---------------- treatment cards */
@@ -248,7 +249,8 @@ html:not([data-lang="en"]) .tcard-body h3 { font-size: 1.15rem; }
 /* fixes */
 h1, h2, h3, .art-num, .years { font-variant-numeric: lining-nums; }
 .tgrid + .center { margin-top: 36px; }
-.page-head + .section, .page-head + .tabs + .section { padding-top: clamp(32px, 4vw, 56px); }
+.page-head + .section { padding-top: clamp(16px, 2vw, 26px); }
+.page-head + .tabs + .section { padding-top: clamp(28px, 3vw, 40px); }
 @media (max-width: 560px) { .tcard-media { aspect-ratio: 16 / 8; } .art-num { font-size: 2.6rem; } }
 .btn-wechat { margin-top: 12px; background: #4F9A63; border-color: #4F9A63; color: #fff; }
 .btn-wechat:hover { background: #3F8553; border-color: #3F8553; }
