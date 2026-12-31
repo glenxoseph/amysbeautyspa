@@ -471,7 +471,7 @@ ${ctaBand(lang)}`;
     const field = (id, label, attrs, req) =>
       `<div class="field"><label for="f-${id}">${L(label)}${req ? ' <span class="req" aria-hidden="true">*</span>' : ""}</label><input id="f-${id}" name="${id}" aria-describedby="err-${id}"${req ? ' aria-required="true"' : ""} ${attrs}>${err(id)}</div>`;
     const chip = (name, value, label, small = "") =>
-      `<label class="chip"><input type="checkbox" name="${name}" value="${value}"><span class="btn btn-ghost">${label}${small ? `<small>${small}</small>` : ""}</span></label>`;
+      `<label class="chip"><input type="checkbox" name="${name}" value="${value}"><span class="btn btn-ghost"><svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="8.6" stroke-width="1.4"/><path d="m5.8 10.4 3 3 5.6-6.4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${label}${small ? `<small>${small}</small>` : ""}</span></span></label>`;
     const promos = livePromos.filter((p) => p.id);
     const openDays = [1, 2, 3, 4, 5, 6, 0].filter((d) => site.hours[d]);
     return `${pageHead(lang, L(b.title))}
@@ -497,12 +497,12 @@ ${ctaBand(lang)}`;
       <fieldset class="field" aria-describedby="err-days">
         <legend>${L(b.days)} <span class="req" aria-hidden="true">*</span></legend>
         <p class="hint">${L(b.daysHint)}</p>
-        <div class="chips">${openDays.map((d) => chip("days", t.days.sc[d], t.days[lang][d])).join("")}</div>
+        <div class="chips chips-days">${openDays.map((d) => chip("days", t.days.sc[d], t.days[lang][d])).join("")}</div>
         ${err("days")}
       </fieldset>
       <fieldset class="field" aria-describedby="err-times">
         <legend>${L(b.times)} <span class="req" aria-hidden="true">*</span></legend>
-        <div class="chips">${b.timeOptions.map((x) => chip("times", x.name.sc, L(x.name), x.hours)).join("")}</div>
+        <div class="chips chips-times">${b.timeOptions.map((x) => chip("times", x.name.sc, L(x.name), x.hours)).join("")}</div>
         ${err("times")}
       </fieldset>
       <div class="field">
