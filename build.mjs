@@ -14,7 +14,7 @@ if (!BASE.startsWith("/")) BASE = "/" + BASE;
 if (!BASE.endsWith("/")) BASE += "/";
 
 // The Gallery page only appears once src/site.mjs has gallery photos.
-const PAGES = ["home", "treatments", "about", "promotions", ...(gallery.length ? ["gallery"] : []), "book", "contact"];
+const PAGES = ["home", "treatments", "about", "promotions", ...(gallery.length ? ["gallery"] : []), "contact", "book"];
 const slug = (page) => (page === "home" ? "" : page + "/");
 // Static files get a content-hash query (?v=…) so browsers fetch the new copy after a change.
 const u = (p = "") => {
@@ -44,8 +44,6 @@ const ic = {
   spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
   team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14c2.4.3 4 2.3 4 5"/>',
   heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
-  sms: '<rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M9.5 8h5M9.5 11h3M11 18.5h2"/>',
-  gift: '<rect x="4" y="11" width="16" height="9" rx="1"/><path d="M3 7.5h18V11H3zM12 7.5V20M12 7.5C9 7.5 7 6.5 7 5a2 2 0 0 1 2-2c2 0 3 2.5 3 4.5zM12 7.5c3 0 5-1 5-2.5a2 2 0 0 0-2-2c-2 0-3 2.5-3 4.5z"/>',
   pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
@@ -241,6 +239,7 @@ function treatmentCard(lang, tr, i) {
       <p class="tcard-tag">${esc(L(tr.tag))}</p>
       <h3>${esc(L(tr.name))}</h3>
       <p>${esc(L(tr.desc))}</p>
+      <a class="btn btn-sm" href="${pageUrl(lang, "book")}?for=${tr.id}" aria-label="${L(t.nav.book)}: ${esc(L(tr.name))}">${L(t.nav.book)}</a>
     </div>
   </article>`;
 }
@@ -262,14 +261,17 @@ function stackCard(lang, tr, i) {
 function offerCard(lang, p) {
   const L = (o) => o[lang];
   return `<article class="promo offer" data-until="${p.until || ""}">
-    <p class="eyebrow">${esc(L(p.title))}</p>
-    <p class="offer-price"><span>${esc(L(p.only))}</span> ${esc(p.price)}</p>
-    <h2>${esc(L(p.name))}</h2>
-    <p class="offer-detail">${icon("clock")} ${esc(L(p.detail))}</p>
-    <p class="offer-gift">${icon("gift")} ${esc(L(p.gift))}</p>
-    <p class="muted">${esc(L(p.text))}</p>
-    ${p.until ? `<p class="muted">${L(t.promotionsPage.until)} ${p.until}</p>` : ""}
-    <a class="btn" href="${pageUrl(lang, "book")}?for=${p.id}">${L(t.nav.book)}</a>
+    ${p.photo ? `<img class="offer-photo" src="${u(p.photo)}" alt="" width="960" height="720">` : ""}
+    <div class="offer-body">
+      <p class="eyebrow">${esc(L(p.title))}</p>
+      <p class="offer-price"><span>${esc(L(p.only))}</span> ${esc(p.price)}</p>
+      <h2>${esc(L(p.name))}</h2>
+      <p class="muted">${esc(L(p.detail))}</p>
+      <p class="offer-gift">${esc(L(p.gift))}</p>
+      <p class="muted">${esc(L(p.text))}</p>
+      ${p.until ? `<p class="muted">${L(t.promotionsPage.until)} ${p.until}</p>` : ""}
+      <a class="btn" href="${pageUrl(lang, "book")}?for=${p.id}">${L(t.nav.book)}</a>
+    </div>
   </article>`;
 }
 
@@ -283,10 +285,9 @@ function ctaBand(lang) {
   <div class="wrap cta-grid">
     <div>
       <h2>${L(t.cta.title)}</h2>
-      <p>${lines(L(t.cta.text))}</p>
       <div class="btn-row">
         <a class="btn" href="${pageUrl(lang, "book")}">${L(t.nav.book)}</a>
-        <a class="btn btn-ghost" href="${smsHref}">${icon("sms")} ${L(t.contactPage.text)} ${site.phoneDisplay}</a>
+        <a class="btn btn-ghost" href="${smsHref}">${L(t.contactPage.text)} ${site.phoneDisplay}</a>
       </div>
     </div>
     ${wechatBlock(lang, true)}
@@ -412,15 +413,11 @@ ${ctaBand(lang)}`;
       ? `<div class="promo-grid">${live
           .map((p) => !p.image ? offerCard(lang, p) : `<figure class="promo" data-until="${p.until || ""}"><img src="${u(p.image)}" alt="${esc(L(p.title))}" loading="lazy"><figcaption><strong>${esc(L(p.title))}</strong>${p.until ? `<span>${L(t.promotionsPage.until)} ${p.until}</span>` : ""}</figcaption></figure>`)
           .join("")}</div>`
-      : "";
-    return `${pageHead(lang, L(t.promotionsPage.title), L(t.promotionsPage.intro))}
+      : `<div class="empty"><p>${lines(L(t.promotionsPage.empty))}</p>${wechatBlock(lang)}</div>`;
+    return `${pageHead(lang, L(t.promotionsPage.title))}
 <section class="section">
   <div class="wrap">
     ${list}
-    <div class="empty${live.length ? " empty-after" : ""}">
-      <p>${lines(L(t.promotionsPage.empty))}</p>
-      ${wechatBlock(lang)}
-    </div>
   </div>
 </section>`;
   },
@@ -436,6 +433,35 @@ ${ctaBand(lang)}`;
 <section class="section"><div class="wrap">${body}</div></section>`;
   },
 
+  contact(lang) {
+    const L = (o) => o[lang];
+    const a = site.address;
+    return `${pageHead(lang, L(t.nav.contact))}
+<section class="section">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="card">
+        <h2>${L(t.contactPage.hoursTitle)}</h2>
+        ${hoursList(lang)}
+        ${openStatus(lang)}
+      </div>
+      <div class="card">
+        <h2>${L(t.contactPage.addressTitle)}</h2>
+        <p class="address">${icon("pin")}<span>${a.street}<br>${a.city}, ${a.region} ${a.postal}</span></p>
+        <a class="btn btn-ghost" href="${site.mapsLink}" target="_blank" rel="noopener">${L(t.contactPage.directions)}</a>
+        <h2 class="mt">${L(t.contactPage.text)}</h2>
+        <a class="btn btn-ghost" href="${smsHref}">${site.phoneDisplay}</a>
+      </div>
+      <div class="card contact-wechat">
+        <h2>${L(t.contactPage.wechat)}</h2>
+        ${wechatBlock(lang)}
+      </div>
+    </div>
+    <div class="map"><iframe title="Map" src="${site.mapsEmbed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>`;
+  },
+
   // Submitting is handled in static/js/main.js. The values sent to the shop are always in
   // Simplified Chinese (chip values / data-label), whatever language the visitor uses.
   book(lang) {
@@ -446,12 +472,13 @@ ${ctaBand(lang)}`;
     const field = (id, label, attrs, req) =>
       `<div class="field"><label for="f-${id}">${L(label)}${req ? ' <span class="req" aria-hidden="true">*</span>' : ""}</label><input id="f-${id}" name="${id}" aria-describedby="err-${id}"${req ? ' aria-required="true"' : ""} ${attrs}>${err(id)}</div>`;
     const chip = (name, value, label, small = "") =>
-      `<label class="chip"><input type="checkbox" name="${name}" value="${value}"><span>${label}${small ? `<small>${small}</small>` : ""}</span></label>`;
+      `<label class="chip"><input type="checkbox" name="${name}" value="${value}"><span class="btn btn-ghost">${label}${small ? `<small>${small}</small>` : ""}</span></label>`;
     const promos = livePromos.filter((p) => p.id);
     const openDays = [1, 2, 3, 4, 5, 6, 0].filter((d) => site.hours[d]);
-    return `${pageHead(lang, L(b.title), L(b.intro))}
+    return `${pageHead(lang, L(b.title))}
 <section class="section">
-  <div class="wrap book-wrap">
+  <div class="wrap book-grid">
+    <div>
     <noscript><p class="note">${L(b.noscript)} <a href="${smsHref}">${site.phoneDisplay}</a></p></noscript>
     <form class="card book-form" novalidate data-endpoint="${esc(site.bookingEndpoint)}" data-phone-display="${site.phoneDisplay}" data-ui="${esc(JSON.stringify(ui))}">
       <div class="field-row">
@@ -481,45 +508,22 @@ ${ctaBand(lang)}`;
       </fieldset>
       <div class="field">
         <label for="f-message">${L(b.message)}</label>
-        <textarea id="f-message" name="message" rows="4" maxlength="500"></textarea>
+        <p class="hint" id="hint-message">${L(b.messageHint)}</p>
+        <textarea id="f-message" aria-describedby="hint-message" name="message" rows="4" maxlength="500"></textarea>
       </div>
       <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-      <button class="btn" type="submit" disabled>${L(b.submit)}</button>
+      <button class="btn btn-ghost" type="submit" disabled>${L(b.submit)}</button>
     </form>
     <div class="card book-done" tabindex="-1" hidden></div>
+    </div>
+    <aside class="card book-wechat">
+      <h2>${L(b.wechatTitle)}</h2>
+      ${wechatBlock(lang)}
+    </aside>
   </div>
 </section>`;
   },
 
-  contact(lang) {
-    const L = (o) => o[lang];
-    const a = site.address;
-    return `${pageHead(lang, L(t.contactPage.title), L(t.contactPage.intro))}
-<section class="section" id="book">
-  <div class="wrap contact-grid">
-    <div class="card">
-      <h2>${L(t.contactPage.bookTitle)}</h2>
-      <ol class="steps">${t.contactPage.steps.map((s) => `<li>${L(s)}</li>`).join("")}</ol>
-      <p class="btn-row book-row"><a class="btn" href="${pageUrl(lang, "book")}">${L(t.nav.book)}</a></p>
-      ${wechatBlock(lang)}
-      <ul class="contact-list">
-        <li>${icon("sms")}<div><span class="label">${L(t.contactPage.text)}</span><a href="${smsHref}">${site.phoneDisplay}</a></div></li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>${L(t.contactPage.hoursTitle)}</h2>
-      ${hoursList(lang)}
-      ${openStatus(lang)}
-      <h2 class="mt">${L(t.contactPage.addressTitle)}</h2>
-      <p class="address">${icon("pin")}<span>${a.street}<br>${a.city}, ${a.region} ${a.postal}</span></p>
-      <a class="btn btn-ghost" href="${site.mapsLink}" target="_blank" rel="noopener">${L(t.contactPage.directions)}</a>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="map"><iframe title="Map" src="${site.mapsEmbed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-  </div>
-</section>`;
-  },
 };
 
 // ---------------------------------------------------------------- write
@@ -529,17 +533,11 @@ function write(rel, content) {
   fs.writeFileSync(file, content);
 }
 
-function redirectPage(to) {
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Amy's Beauty Spa</title><meta name="robots" content="noindex"><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)}+location.hash)</script></head><body><a href="${to}">Amy's Beauty Spa</a></body></html>`;
-}
-
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(STATIC, OUT, { recursive: true });
 
 for (const { code } of langs) {
   for (const page of PAGES) write(`${code}/${slug(page)}index.html`, layout(code, page, render[page](code)));
-  // Old site URL: /xx/people → About
-  write(`${code}/people/index.html`, redirectPage(pageUrl(code, "about")));
 }
 
 // Root: pick a language from the browser, default English.
@@ -572,5 +570,5 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
 
 const count = langs.length * PAGES.length;
-console.log(`Built ${count} pages (+ redirects, 404, sitemap) into dist/ with base "${BASE}"`);
+console.log(`Built ${count} pages (+ 404, sitemap) into dist/ with base "${BASE}"`);
 if (!site.bookingEndpoint) console.warn("WARNING: site.bookingEndpoint is empty, so the booking form cannot send. Do not deploy yet (see README).");

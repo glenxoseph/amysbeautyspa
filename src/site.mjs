@@ -63,14 +63,14 @@ export const t = {
   meta: {
     home: {
       title: { en: "Amy's Beauty Spa | Advanced Aesthetics & Skincare in Burnaby", sc: "Amy's Beauty Spa | 本拿比科技美容与专业护肤", hk: "Amy's Beauty Spa | 本拿比科技美容與專業護膚", tc: "Amy's Beauty Spa | 本拿比科技美容與專業護膚" },
-      desc: { en: "Over 11 years of beauty and skincare in Burnaby, BC. Thermage FLX, HydraFacial, IPL, TEO skin hydration, facials and body treatments. Book online, by WeChat or by text message.", sc: "扎根本拿比十一年以上的美容护肤中心。提供热玛吉、海菲秀、光子嫩肤、泰奥水光、面部及身体护理。欢迎在线、微信或短信预约。", hk: "扎根本拿比十一年以上的美容護膚中心。提供熱瑪吉、水飛梭、光子嫩膚、泰奧水光、面部及身體護理。歡迎網上、微信或短訊預約。", tc: "深耕本拿比十一年以上的美容護膚中心。提供鳳凰電波、海菲秀、脈衝光、泰奧水光、臉部及身體護理。歡迎線上、微信或簡訊預約。" },
+      desc: { en: "Over 11 years of beauty and skincare in Burnaby, BC. Thermage FLX, HydraFacial, IPL, TEO skin hydration, facials and body treatments. Book online, by WeChat or by text message.", sc: "扎根本拿比十一年以上的美容护肤中心。提供热玛吉、水飞梭、光子嫩肤、泰奥水光、面部及身体护理。欢迎在线、微信或短信预约。", hk: "扎根本拿比十一年以上的美容護膚中心。提供熱瑪吉、水飛梭、光子嫩膚、泰奧水光、面部及身體護理。歡迎網上、微信或短訊預約。", tc: "深耕本拿比十一年以上的美容護膚中心。提供熱瑪吉、水飛梭、光子嫩膚、泰奧水光、臉部及身體護理。歡迎線上、微信或簡訊預約。" },
     },
     treatments: { title: { en: "Treatments", sc: "服务项目", hk: "服務項目", tc: "服務項目" } },
     about: { title: { en: "About Us", sc: "关于我们", hk: "關於我們", tc: "關於我們" } },
     promotions: { title: { en: "Promotions", sc: "最新优惠", hk: "最新優惠", tc: "最新優惠" } },
     gallery: { title: { en: "Gallery", sc: "效果展示", hk: "效果展示", tc: "效果展示" } },
+    contact: { title: { en: "Contact", sc: "联系我们", hk: "聯絡我們", tc: "聯絡我們" } },
     book: { title: { en: "Book an Appointment", sc: "在线预约", hk: "網上預約", tc: "線上預約" } },
-    contact: { title: { en: "Contact & Booking", sc: "联系与预约", hk: "聯絡與預約", tc: "聯絡與預約" } },
   },
 
   hero: {
@@ -106,8 +106,6 @@ export const t = {
 
   cta: {
     title: { en: "Your Beauty Journey Starts Here", sc: "您的美丽旅程，从这里开始", hk: "您的美麗旅程，從這裡開始", tc: "您的美麗旅程，從這裡開始" },
-    text: { en: "Book online, or message us on WeChat or by text. We'll recommend a plan that suits your skin.", sc: "在线预约，或通过微信、短信联系我们，\n我们将为您推荐最适合的护理方案。", hk: "網上預約，或透過微信、短訊聯絡我們，\n我們會為您推薦最適合的護理方案。", tc: "線上預約，或透過微信、簡訊聯絡我們，\n我們將為您推薦最適合的護理方案。" },
-    contact: { en: "Contact Us", sc: "联系我们", hk: "聯絡我們", tc: "聯絡我們" },
   },
 
   treatmentsPage: {
@@ -120,15 +118,15 @@ export const t = {
     title: { en: "About Us", sc: "关于我们", hk: "關於我們", tc: "關於我們" },
     // TODO(client): review the story text below.
     p1: { en: "For more than eleven years, Amy's Beauty Spa has welcomed clients from Burnaby and across Greater Vancouver into a calm, caring space dedicated to healthy, radiant skin.", sc: "十一年多来，Amy's Beauty Spa 一直为本拿比及大温哥华地区的顾客，提供一个安心、舒适、专注于健康美丽肌肤的空间。", hk: "十一年多以來，Amy's Beauty Spa 一直為本拿比及大溫哥華地區的顧客，提供一個安心、舒適、專注於健康亮麗肌膚的空間。", tc: "十一年多來，Amy's Beauty Spa 一直為本拿比及大溫哥華地區的顧客，提供一個安心、舒適、專注於健康亮麗肌膚的空間。" },
-    p2: { en: "We combine proven traditional care — facials, body treatments and wellness therapies — with advanced beauty technology such as Thermage FLX, HydraFacial, IPL and TEO skin hydration.", sc: "我们将经典的面部护理、身体护理与养生疗法，与热玛吉、海菲秀、光子嫩肤、泰奥水光等先进美容科技相结合。", hk: "我們將經典的面部護理、身體護理與養生療法，與熱瑪吉、水飛梭、光子嫩膚、泰奧水光等先進美容科技相結合。", tc: "我們將經典的臉部護理、身體護理與養生療法，與鳳凰電波、海菲秀、脈衝光、泰奧水光等先進美容科技相結合。" },
+    p2: { en: "We combine proven traditional care — facials, body treatments and wellness therapies — with advanced beauty technology such as Thermage FLX, HydraFacial, IPL and TEO skin hydration.", sc: "我们将经典的面部护理、身体护理与养生疗法，与热玛吉、水飞梭、光子嫩肤、泰奥水光等先进美容科技相结合。", hk: "我們將經典的面部護理、身體護理與養生療法，與熱瑪吉、水飛梭、光子嫩膚、泰奧水光等先進美容科技相結合。", tc: "我們將經典的面部護理、身體護理與養生療法，與熱瑪吉、水飛梭、光子嫩膚、泰奧水光等先進美容科技相結合。" },
     p3: { en: "Every client is different. That's why each visit starts with listening — to your skin concerns, your comfort and your goals — so we can recommend a plan that's genuinely right for you.", sc: "每位顾客都是独一无二的。因此，每一次护理都从倾听开始——了解您的肌肤状况、感受与期望，再为您制定真正适合的方案。", hk: "每位顧客都是獨一無二的。因此，每一次護理都由聆聽開始——了解您的肌膚狀況、感受與期望，再為您制定真正適合的方案。", tc: "每位顧客都是獨一無二的。因此，每一次護理都從傾聽開始——了解您的肌膚狀況、感受與期望，再為您規劃真正適合的方案。" },
     valuesTitle: { en: "What We Believe", sc: "我们的理念", hk: "我們的理念", tc: "我們的理念" },
   },
 
   promotionsPage: {
     title: { en: "Promotions", sc: "最新优惠", hk: "最新優惠", tc: "最新優惠" },
-    intro: { en: "Seasonal specials and new-client packages.", sc: "季节限定优惠与新客体验套餐。", hk: "季節限定優惠與新客體驗套餐。", tc: "季節限定優惠與新客體驗方案。" },
-    empty: { en: "Our latest seasonal offers and new-client packages are shared on WeChat first. Add us on WeChat to receive them.", sc: "最新的季节优惠和新客体验套餐会第一时间在微信发布，\n欢迎添加微信获取。", hk: "最新的季節優惠及新客體驗套餐會第一時間在微信發佈，\n歡迎加微信獲取。", tc: "最新的季節優惠與新客體驗方案會第一時間在微信發布，\n歡迎加微信取得。" },
+    // Shown only while there is no promotion
+    empty: { en: "New offers are shared on WeChat first.", sc: "新优惠会第一时间在微信发布。", hk: "新優惠會第一時間在微信發佈。", tc: "新優惠會第一時間在微信發布。" },
     until: { en: "Valid until", sc: "有效期至", hk: "有效期至", tc: "有效期限至" },
   },
 
@@ -139,10 +137,8 @@ export const t = {
     note: { en: "Individual results vary.", sc: "效果因人而异。", hk: "效果因人而異。", tc: "效果因人而異。" },
   },
 
+  // Hours, address and WeChat wording, shared by several pages
   contactPage: {
-    title: { en: "Contact & Booking", sc: "联系与预约", hk: "聯絡與預約", tc: "聯絡與預約" },
-    intro: { en: "We take bookings online, by WeChat and by text message, so we can understand your needs and arrange the right practitioner and time for you.", sc: "我们接受在线、微信和短信预约，以便了解您的需求，为您安排合适的美容师和时间。", hk: "我們接受網上、微信及短訊預約，以便了解您的需要，為您安排合適的美容師及時間。", tc: "我們接受線上、微信與簡訊預約，以便了解您的需求，為您安排合適的美容師與時段。" },
-    bookTitle: { en: "How to Book", sc: "预约方式", hk: "預約方式", tc: "預約方式" },
     wechat: { en: "WeChat", sc: "微信", hk: "微信", tc: "微信" },
     wechatScan: { en: "Scan to add us on WeChat", sc: "扫码添加微信", hk: "掃碼加微信", tc: "掃碼加入微信" },
     qrEnlarge: { en: "View larger", sc: "查看大图", hk: "查看大圖", tc: "查看大圖" },
@@ -151,16 +147,10 @@ export const t = {
     hoursTitle: { en: "Opening Hours", sc: "营业时间", hk: "營業時間", tc: "營業時間" },
     addressTitle: { en: "Address", sc: "地址", hk: "地址", tc: "地址" },
     directions: { en: "Get directions", sc: "导航前往", hk: "路線導航", tc: "路線導航" },
-    steps: [
-      { en: "Book online, add us on WeChat or send us a text message.", sc: "在线预约、添加微信或发短信给我们。", hk: "網上預約、加微信或發短訊給我們。", tc: "線上預約、加微信或傳簡訊給我們。" },
-      { en: "Tell us the treatment you're interested in and your preferred time.", sc: "告诉我们您感兴趣的项目和方便的时间。", hk: "告訴我們您感興趣的項目及方便的時間。", tc: "告訴我們您有興趣的療程與方便的時段。" },
-      { en: "We'll confirm your appointment and any preparation needed.", sc: "我们会为您确认预约及护理前注意事项。", hk: "我們會為您確認預約及護理前注意事項。", tc: "我們會為您確認預約與療程前注意事項。" },
-    ],
   },
 
   bookPage: {
     title: { en: "Book an Appointment", sc: "在线预约", hk: "網上預約", tc: "線上預約" },
-    intro: { en: "Tell us what you'd like and when you're free. We'll get back to you to confirm the time.", sc: "告诉我们您想做的项目和方便的时间，\n我们会联系您确认预约。", hk: "告訴我們您想做的項目及方便的時間，\n我們會聯絡您確認預約。", tc: "告訴我們您想做的療程與方便的時段，\n我們會聯絡您確認預約。" },
     first: { en: "First name", sc: "名字", hk: "名字", tc: "名字" },
     last: { en: "Last name", sc: "姓氏", hk: "姓氏", tc: "姓氏" },
     phone: { en: "Phone", sc: "电话", hk: "電話", tc: "電話" },
@@ -175,7 +165,9 @@ export const t = {
       { hours: "17:00 – 20:00", name: { en: "Evening", sc: "晚上", hk: "晚上", tc: "晚上" } },
     ],
     message: { en: "Anything else you'd like to tell us? (optional)", sc: "还有什么想告诉我们的？（选填）", hk: "還有什麼想告訴我們？（選填）", tc: "還有什麼想告訴我們的？（選填）" },
+    messageHint: { en: "Please leave out links and email addresses, as they may be filtered.", sc: "请不要填写网址或邮箱地址，可能会被系统过滤。", hk: "請不要填寫網址或電郵地址，可能會被系統過濾。", tc: "請不要填寫網址或電子郵件地址，可能會被系統過濾。" },
     submit: { en: "Submit", sc: "提交预约", hk: "提交預約", tc: "送出預約" },
+    wechatTitle: { en: "Prefer WeChat?", sc: "也可以加微信", hk: "也可以加微信", tc: "也可以加微信" },
     noscript: { en: "This form needs JavaScript. Please text us instead:", sc: "此表单需要启用 JavaScript，您也可以直接发短信给我们：", hk: "此表格需要啟用 JavaScript，您也可以直接發短訊給我們：", tc: "此表單需要啟用 JavaScript，您也可以直接傳簡訊給我們：" },
     // Used by static/js/main.js
     ui: {
@@ -229,9 +221,10 @@ export const t = {
 //  Treatments. `img` is optional: put a photo in static/img/treatments/
 //  and set img: "img/treatments/xxx.jpg" — until then a styled card is shown.
 // ============================================================
+// Chinese names must be the same in sc / hk / tc: only the script differs (HydraFacial = 水飞梭 / 水飛梭).
 export const categories = [
   { id: "aesthetics", name: { en: "Advanced Aesthetics", sc: "科技医美", hk: "科技醫美", tc: "科技醫美" }, text: { en: "Device-based treatments for firmness, tone, texture and hydration.", sc: "以先进仪器改善肌肤紧致度、肤色、肤质与水润度。", hk: "以先進儀器改善肌膚緊緻度、膚色、膚質及水潤度。", tc: "以先進儀器改善肌膚緊緻度、膚色、膚質與保濕度。" } },
-  { id: "facial", name: { en: "Facial Treatments", sc: "面部护理", hk: "面部護理", tc: "臉部護理" }, text: { en: "Professional facials using trusted skincare lines.", sc: "采用专业护肤品牌的面部护理。", hk: "採用專業護膚品牌的面部護理。", tc: "採用專業保養品牌的臉部護理。" } },
+  { id: "facial", name: { en: "Facial Treatments", sc: "面部护理", hk: "面部護理", tc: "面部護理" }, text: { en: "Professional facials using trusted skincare lines.", sc: "采用专业护肤品牌的面部护理。", hk: "採用專業護膚品牌的面部護理。", tc: "採用專業保養品牌的面部護理。" } },
   { id: "body", name: { en: "Body & Wellness", sc: "身体护理", hk: "身體護理", tc: "身體護理" }, text: { en: "Relaxing body and wellness therapies for comfort and self-care.", sc: "舒缓身心的身体与养生护理。", hk: "舒緩身心的身體及養生護理。", tc: "舒緩身心的身體與養生護理。" } },
 ];
 
@@ -239,26 +232,26 @@ export const treatments = [
   // ---- Advanced Aesthetics ----
   {
     id: "thermage", img: "img/treatments/thermage.jpg", cat: "aesthetics", signature: true,
-    name: { en: "Thermage FLX", sc: "第五代热玛吉 Thermage FLX", hk: "第五代熱瑪吉 Thermage FLX", tc: "第五代鳳凰電波 Thermage FLX" },
-    tag: { en: "Firming · Facial contour", sc: "紧肤抗衰 · 面部轮廓", hk: "緊緻抗衰 · 面部輪廓", tc: "緊緻抗老 · 臉部輪廓" },
+    name: { en: "Thermage FLX", sc: "第五代热玛吉 Thermage FLX", hk: "第五代熱瑪吉 Thermage FLX", tc: "第五代熱瑪吉 Thermage FLX" },
+    tag: { en: "Firming · Facial contour", sc: "紧肤抗衰 · 面部轮廓", hk: "緊膚抗衰 · 面部輪廓", tc: "緊膚抗衰 · 面部輪廓" },
     desc: { en: "Advanced radiofrequency skin-tightening treatment designed to improve the appearance of skin firmness and facial contours.", sc: "先进射频紧肤技术，改善肌肤松弛，提升面部轮廓的紧致感。", hk: "先進射頻緊膚技術，改善肌膚鬆弛，提升面部輪廓的緊緻感。", tc: "先進射頻緊膚技術，改善肌膚鬆弛，提升臉部輪廓的緊緻感。" },
   },
   {
     id: "hydrafacial", img: "img/treatments/hydrafacial.jpg", cat: "aesthetics", signature: true,
-    name: { en: "HydraFacial", sc: "海菲秀 HydraFacial", hk: "水飛梭 HydraFacial", tc: "海菲秀 HydraFacial" },
-    tag: { en: "Cleanse · Exfoliate · Hydrate", sc: "深层清洁 · 补水焕肤", hk: "深層清潔 · 補水煥膚", tc: "深層清潔 · 保濕煥膚" },
+    name: { en: "HydraFacial", sc: "水飞梭 HydraFacial", hk: "水飛梭 HydraFacial", tc: "水飛梭 HydraFacial" },
+    tag: { en: "Cleanse · Exfoliate · Hydrate", sc: "深层清洁 · 补水焕肤", hk: "深層清潔 · 補水煥膚", tc: "深層清潔 · 補水煥膚" },
     desc: { en: "Deep cleansing, exfoliation, extraction and hydration in one treatment for a refreshed, radiant-looking complexion.", sc: "一次完成深层清洁、去角质、清除黑头与补水，令肌肤清透焕亮。", hk: "一次完成深層清潔、去角質、清除黑頭及補水，令肌膚清透亮澤。", tc: "一次完成深層清潔、去角質、粉刺清除與保濕，讓肌膚清透亮澤。" },
   },
   {
     id: "ipl", img: "img/treatments/ipl.jpg", cat: "aesthetics", signature: true,
-    name: { en: "IPL Photorejuvenation", sc: "光子嫩肤", hk: "光子嫩膚", tc: "脈衝光（光子嫩膚）" },
-    tag: { en: "Even tone · Pigmentation", sc: "光子嫩肤 · 肤色管理", hk: "光子嫩膚 · 膚色管理", tc: "淡斑亮膚 · 膚色管理" },
+    name: { en: "IPL Photorejuvenation", sc: "光子嫩肤", hk: "光子嫩膚", tc: "光子嫩膚" },
+    tag: { en: "Even tone · Pigmentation", sc: "光子嫩肤 · 肤色管理", hk: "光子嫩膚 · 膚色管理", tc: "光子嫩膚 · 膚色管理" },
     desc: { en: "Light-based treatment designed to address the appearance of uneven skin tone, pigmentation and redness.", sc: "利用强脉冲光改善肤色不均、色斑及泛红，令肤色更均匀透亮。", hk: "利用強脈衝光改善膚色不均、色斑及泛紅，令膚色更均勻透亮。", tc: "利用強脈衝光改善膚色不均、斑點與泛紅，讓膚色更均勻透亮。" },
   },
   {
     id: "teo", img: "img/treatments/teo.jpg", cat: "aesthetics", signature: true,
     name: { en: "TEO Advanced Skin Hydration", sc: "泰奥科技水光护理", hk: "泰奧科技水光護理", tc: "泰奧科技水光護理" },
-    tag: { en: "Device-assisted hydration", sc: "仪器水光 · 肌肤补水", hk: "儀器水光 · 肌膚補水", tc: "儀器水光 · 肌膚保濕" },
+    tag: { en: "Device-assisted hydration", sc: "仪器水光 · 肌肤补水", hk: "儀器水光 · 肌膚補水", tc: "儀器水光 · 肌膚補水" },
     desc: { en: "Advanced device-assisted skin hydration using the TEO system, designed to improve skin moisture, radiance and texture through a personalized treatment.", sc: "采用先进的泰奥水光仪器，结合个性化护理方案，改善肌肤干燥、暗沉及肤质问题，焕发水润光泽。", hk: "採用先進的泰奧水光儀器，配合個人化護理方案，改善肌膚乾燥、暗啞及膚質問題，煥發水潤光澤。", tc: "採用先進的泰奧水光儀器，搭配客製化護理方案，改善肌膚乾燥、暗沉與膚質問題，煥發水潤光澤。" },
   },
   {
@@ -269,15 +262,15 @@ export const treatments = [
   },
   {
     id: "tripollar", img: "img/treatments/tripollar.jpg", cat: "aesthetics",
-    name: { en: "TriPollar RF Lifting", sc: "以色列 TriPollar 射频提升", hk: "以色列 TriPollar 射頻提升", tc: "以色列 TriPollar 射頻拉提" },
-    tag: { en: "Lift · Contour", sc: "提拉 · 塑形", hk: "提拉 · 塑形", tc: "拉提 · 塑形" },
+    name: { en: "TriPollar RF Lifting", sc: "以色列 TriPollar 射频提升", hk: "以色列 TriPollar 射頻提升", tc: "以色列 TriPollar 射頻提升" },
+    tag: { en: "Lift · Contour", sc: "提拉 · 塑形", hk: "提拉 · 塑形", tc: "提拉 · 塑形" },
     desc: { en: "Gentle, comfortable radiofrequency treatment to help lift and refine the look of facial contours.", sc: "温和舒适的射频护理，帮助提拉紧致，改善面部轮廓。", hk: "溫和舒適的射頻護理，幫助提拉緊緻，改善面部輪廓。", tc: "溫和舒適的射頻療程，幫助拉提緊緻，改善臉部輪廓。" },
   },
   // ---- Facial ----
   {
     id: "skinceuticals", img: "img/treatments/skinceuticals.jpg", cat: "facial",
-    name: { en: "SkinCeuticals Hydrating Antioxidant Facial", sc: "修丽可补水抗氧化护理", hk: "修麗可補水抗氧化護理", tc: "修麗可保濕抗氧化護理" },
-    tag: { en: "Hydration · Antioxidant", sc: "补水 · 抗氧化", hk: "補水 · 抗氧化", tc: "保濕 · 抗氧化" },
+    name: { en: "SkinCeuticals Hydrating Antioxidant Facial", sc: "修丽可补水抗氧化护理", hk: "修麗可補水抗氧化護理", tc: "修麗可補水抗氧化護理" },
+    tag: { en: "Hydration · Antioxidant", sc: "补水 · 抗氧化", hk: "補水 · 抗氧化", tc: "補水 · 抗氧化" },
     desc: { en: "A professional facial with SkinCeuticals products to replenish moisture and support healthy-looking skin.", sc: "采用修丽可专业产品，为肌肤深层补水，抵御氧化，维持健康状态。", hk: "採用修麗可專業產品，為肌膚深層補水，抵禦氧化，保持健康狀態。", tc: "採用修麗可專業產品，為肌膚深層保濕，抵禦氧化，維持健康狀態。" },
   },
   {
@@ -288,15 +281,15 @@ export const treatments = [
   },
   {
     id: "deep-cleanse", img: "img/treatments/deep-cleanse.jpg", cat: "facial",
-    name: { en: "Deep Cleansing & Extraction Facial", sc: "深层清洁针清护理", hk: "深層清潔針清護理", tc: "深層清潔粉刺護理" },
+    name: { en: "Deep Cleansing & Extraction Facial", sc: "深层清洁针清护理", hk: "深層清潔針清護理", tc: "深層清潔針清護理" },
     tag: { en: "Clarify · Calm", sc: "清洁 · 舒缓", hk: "清潔 · 舒緩", tc: "清潔 · 舒緩" },
-    desc: { en: "Thorough cleansing and professional extraction, finished with a calming treatment mask.", sc: "深层清洁与专业针清，配合医美级舒缓面膜，令肌肤清爽洁净。", hk: "深層清潔與專業針清，配合醫美級舒緩面膜，令肌膚清爽潔淨。", tc: "深層清潔與專業粉刺清除，搭配醫美級舒緩面膜，讓肌膚清爽潔淨。" },
+    desc: { en: "Thorough cleansing and professional extraction, finished with a calming treatment mask.", sc: "深层清洁与专业针清，配合医美级舒缓面膜，令肌肤清爽洁净。", hk: "深層清潔與專業針清，配合醫美級舒緩面膜，令肌膚清爽潔淨。", tc: "深層清潔與專業針清，搭配醫美級舒緩面膜，讓肌膚清爽潔淨。" },
   },
   {
     id: "hydrating-facial", img: "img/treatments/hydrating-facial.jpg", cat: "facial",
-    name: { en: "Classic Hydrating Facial", sc: "面部清洁补水护理", hk: "面部清潔補水護理", tc: "臉部清潔保濕護理" },
-    tag: { en: "Cleanse · Hydrate", sc: "清洁 · 补水", hk: "清潔 · 補水", tc: "清潔 · 保濕" },
-    desc: { en: "A relaxing facial that cleanses and deeply hydrates — ideal as a first visit or regular maintenance.", sc: "清洁与深层补水兼备的舒缓面部护理，适合初次体验或日常保养。", hk: "清潔與深層補水兼備的舒緩面部護理，適合初次體驗或日常保養。", tc: "清潔與深層保濕兼具的舒緩臉部護理，適合初次體驗或日常保養。" },
+    name: { en: "Classic Hydrating Facial", sc: "面部清洁补水护理", hk: "面部清潔補水護理", tc: "面部清潔補水護理" },
+    tag: { en: "Cleanse · Hydrate", sc: "清洁 · 补水", hk: "清潔 · 補水", tc: "清潔 · 補水" },
+    desc: { en: "A relaxing facial that cleanses and deeply hydrates — ideal as a first visit or regular maintenance.", sc: "清洁与深层补水兼备的舒缓面部护理，适合初次体验或日常保养。", hk: "清潔與深層補水兼備的舒緩面部護理，適合初次體驗或日常保養。", tc: "清潔與深層保濕兼具的舒緩面部護理，適合初次體驗或日常保養。" },
   },
   // ---- Body & Wellness ----
   {
@@ -307,9 +300,9 @@ export const treatments = [
   },
   {
     id: "moxibustion", img: "img/treatments/moxibustion.jpg", cat: "body",
-    name: { en: "Back Moxibustion & Gua Sha", sc: "背部艾灸刮疗", hk: "背部艾灸刮療", tc: "背部艾灸刮痧" },
+    name: { en: "Back Moxibustion & Gua Sha", sc: "背部艾灸刮疗", hk: "背部艾灸刮療", tc: "背部艾灸刮療" },
     tag: { en: "Traditional wellness", sc: "传统养生", hk: "傳統養生", tc: "傳統養生" },
-    desc: { en: "Traditional warming moxibustion and gua sha for the back, shoulders and neck.", sc: "传统艾灸温养结合刮疗，舒缓肩颈背部。", hk: "傳統艾灸溫養結合刮療，舒緩肩頸背部。", tc: "傳統艾灸溫養結合刮痧，舒緩肩頸背部。" },
+    desc: { en: "Traditional warming moxibustion and gua sha for the back, shoulders and neck.", sc: "传统艾灸温养结合刮疗，舒缓肩颈背部。", hk: "傳統艾灸溫養結合刮療，舒緩肩頸背部。", tc: "傳統艾灸溫養結合刮療，舒緩肩頸背部。" },
   },
   {
     id: "herbal-mud", img: "img/treatments/herbal-mud.jpg", cat: "body",
@@ -320,13 +313,13 @@ export const treatments = [
   {
     id: "back-care", img: "img/treatments/back-care.jpg", cat: "body",
     name: { en: "Back Skin Treatments", sc: "背部焕肤护理", hk: "背部煥膚護理", tc: "背部煥膚護理" },
-    tag: { en: "IPL · HydraFacial · Extraction", sc: "光子 · 水飞梭 · 针清", hk: "光子 · 水飛梭 · 針清", tc: "脈衝光 · 海菲秀 · 粉刺清除" },
-    desc: { en: "Bring our facial technologies to the back: IPL, HydraFacial and deep-cleansing extraction for smoother, clearer skin.", sc: "将面部科技护理延伸至背部：光子嫩肤、水飞梭与针清，令背部肌肤光滑洁净。", hk: "將面部科技護理延伸至背部：光子嫩膚、水飛梭及針清，令背部肌膚光滑潔淨。", tc: "將臉部科技護理延伸至背部：脈衝光、海菲秀與粉刺清除，讓背部肌膚光滑潔淨。" },
+    tag: { en: "IPL · HydraFacial · Extraction", sc: "光子 · 水飞梭 · 针清", hk: "光子 · 水飛梭 · 針清", tc: "光子 · 水飛梭 · 針清" },
+    desc: { en: "Bring our facial technologies to the back: IPL, HydraFacial and deep-cleansing extraction for smoother, clearer skin.", sc: "将面部科技护理延伸至背部：光子嫩肤、水飞梭与针清，令背部肌肤光滑洁净。", hk: "將面部科技護理延伸至背部：光子嫩膚、水飛梭及針清，令背部肌膚光滑潔淨。", tc: "將臉部科技護理延伸至背部：光子嫩膚、水飛梭與針清，讓背部肌膚光滑潔淨。" },
   },
   {
     id: "scalp", img: "img/treatments/scalp.jpg", cat: "body",
-    name: { en: "Scalp HydraFacial & Hair Wash", sc: "头皮水飞梭护理", hk: "頭皮水飛梭護理", tc: "頭皮海菲秀護理" },
-    tag: { en: "Scalp care", sc: "头皮养护", hk: "頭皮護理", tc: "頭皮保養" },
+    name: { en: "Scalp HydraFacial & Hair Wash", sc: "头皮水飞梭护理", hk: "頭皮水飛梭護理", tc: "頭皮水飛梭護理" },
+    tag: { en: "Scalp care", sc: "头皮养护", hk: "頭皮養護", tc: "頭皮養護" },
     desc: { en: "A deep-cleansing scalp treatment followed by a relaxing hair wash.", sc: "头皮深层清洁护理，配合舒适洗发，头皮清爽轻盈。", hk: "頭皮深層清潔護理，配合舒適洗髮，頭皮清爽輕盈。", tc: "頭皮深層清潔護理，搭配舒適洗髮，頭皮清爽輕盈。" },
   },
   {
@@ -348,11 +341,12 @@ export const promotions = [
   {
     id: "new-client-108",
     price: "$108",
+    photo: "img/treatments/hydrating-facial.jpg",
     title: { en: "New Client Special", sc: "新客专享", hk: "新客專享", tc: "新客專享" },
     only: { en: "Only", sc: "仅需", hk: "只需", tc: "只要" },
-    name: { en: "Deep Cleansing, Hydrating & Antioxidant Facial", sc: "深层清洁补水抗氧化面部护理", hk: "深層清潔補水抗氧化面部護理", tc: "深層清潔保濕抗氧化臉部護理" },
+    name: { en: "Deep Cleansing, Hydrating & Antioxidant Facial", sc: "深层清洁补水抗氧化面部护理", hk: "深層清潔補水抗氧化面部護理", tc: "深層清潔補水抗氧化面部護理" },
     detail: { en: "1 session · 120 minutes", sc: "1 次 · 120 分钟", hk: "1 次 · 120 分鐘", tc: "1 次 · 120 分鐘" },
-    gift: { en: "Free 25-minute back massage", sc: "免费赠送 25 分钟背部按摩", hk: "免費送 25 分鐘背部按摩", tc: "免費贈送 25 分鐘背部按摩" },
+    gift: { en: "With a free 25-minute back massage", sc: "另赠 25 分钟背部按摩", hk: "另送 25 分鐘背部按摩", tc: "另贈 25 分鐘背部按摩" },
     text: { en: "Pamper yourself with a refreshing facial and a relaxing back massage!", sc: "焕肤护理加上舒缓的背部按摩，好好宠爱自己！", hk: "煥膚護理加上舒緩的背部按摩，好好寵愛自己！", tc: "煥膚護理加上舒緩的背部按摩，好好寵愛自己！" },
   },
 ];

@@ -61,5 +61,3 @@ cd dist && python3 -m http.server 8765
   - 添加 4 条 A 记录 `@` → `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`
   - 添加 CNAME `www` → `<github用户名>.github.io`
   - 然后在 repo Settings → Pages 里填 Custom domain `amysbeautyspa.com`，勾上 Enforce HTTPS
-
-旧站 URL 兼容：`/en/contact` 等路径保持不变，`/xx/people` 会跳转到关于我们。
