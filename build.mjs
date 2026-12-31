@@ -265,7 +265,7 @@ function offerCard(lang, p) {
     <div class="offer-body">
       <p class="eyebrow">${esc(L(p.title))}</p>
       <p class="offer-price"><span>${esc(L(p.only))}</span> ${esc(p.price)}</p>
-      <h2>${esc(L(p.name))}</h2>
+      <h2>${esc(L(p.name)).replace("|", "<wbr>")}</h2>
       <p class="muted">${esc(L(p.detail))}</p>
       <p class="offer-gift">${esc(L(p.gift))}</p>
       <p class="muted">${esc(L(p.text))}</p>
@@ -489,7 +489,7 @@ ${ctaBand(lang)}`;
         <label for="f-treatment">${L(b.treatment)} <span class="req" aria-hidden="true">*</span></label>
         <select id="f-treatment" name="treatment" aria-required="true" aria-describedby="err-treatment">
           <option value="">${L(b.choose)}</option>
-          ${promos.length ? `<optgroup label="${L(t.nav.promotions)}">${promos.map((p) => `<option value="${p.id}" data-label="${esc(`${p.title.sc} ${p.price || ""}`.trim())}">${esc(L(p.title))}${p.price ? ` ${p.price}` : ""}${p.name ? ` · ${esc(L(p.name))}` : ""}</option>`).join("")}</optgroup>` : ""}
+          ${promos.length ? `<optgroup label="${L(t.nav.promotions)}">${promos.map((p) => `<option value="${p.id}" data-label="${esc(`${p.title.sc} ${p.price || ""}`.trim())}">${esc(L(p.title))}${p.price ? ` ${p.price}` : ""}${p.name ? ` · ${esc(L(p.name)).replace("|", "")}` : ""}</option>`).join("")}</optgroup>` : ""}
           ${categories.map((c) => `<optgroup label="${esc(L(c.name))}">${treatments.filter((x) => x.cat === c.id && !x.noOnline).map((x) => `<option value="${x.id}" data-label="${esc(x.name.sc)}">${esc(L(x.name))}</option>`).join("")}</optgroup>`).join("")}
         </select>
         ${err("treatment")}

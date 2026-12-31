@@ -345,7 +345,8 @@ export const promotions = [
     photo: "img/treatments/hydrating-facial.jpg",
     title: { en: "New Client Special", sc: "新客专享", hk: "新客專享", tc: "新客專享" },
     only: { en: "Only", sc: "仅需", hk: "只需", tc: "只要" },
-    name: { en: "Deep Cleansing, Hydrating & Antioxidant Facial", sc: "深层清洁补水抗氧化面部护理", hk: "深層清潔補水抗氧化面部護理", tc: "深層清潔補水抗氧化面部護理" },
+    // "|" = where the name may break onto a second line (not shown)
+    name: { en: "Deep Cleansing, Hydrating & Antioxidant Facial", sc: "深层清洁补水|抗氧化面部护理", hk: "深層清潔補水|抗氧化面部護理", tc: "深層清潔補水|抗氧化面部護理" },
     detail: { en: "1 session · 120 minutes", sc: "1 次 · 120 分钟", hk: "1 次 · 120 分鐘", tc: "1 次 · 120 分鐘" },
     gift: { en: "With a free 25-minute back massage", sc: "另赠 25 分钟背部按摩", hk: "另送 25 分鐘背部按摩", tc: "另贈 25 分鐘背部按摩" },
     text: { en: "Pamper yourself with a refreshing facial and a relaxing back massage!", sc: "焕肤护理加上舒缓的背部按摩，好好宠爱自己！", hk: "煥膚護理加上舒緩的背部按摩，好好寵愛自己！", tc: "煥膚護理加上舒緩的背部按摩，好好寵愛自己！" },
